@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miss Enghien — Site officiel</title>
-<meta name="claude:search" content="Site vitrine d'une seule page pour les concours de beauté Miss Enghien et Miss Enghien Junior. On y trouve les concours, le calendrier jusqu'à l'élection, les candidates, le comité, le jury et les sponsors. Style noir et rose poudré avec une typographie à empattements élégante.">
+<meta name="claude:search" content="Site vitrine d'une seule page du concours Miss Enghien. On y trouve le concours, le calendrier jusqu'à l'élection, les candidates, le comité, le jury et les sponsors. Style noir et rose poudré avec une typographie à empattements élégante.">
 
-<meta name="description" content="Miss Enghien et Miss Enghien Junior : site officiel des concours, candidates, comité, jury et sponsors. Élection le 6 mars 2027.">
+<meta name="description" content="Miss Enghien : site officiel du concours, candidates, comité, jury et sponsors. Élection le 6 mars 2027.">
 <meta property="og:title" content="Miss Enghien — Site officiel">
-<meta property="og:description" content="Les concours Miss Enghien et Miss Enghien Junior. Élection le 6 mars 2027 : candidates, calendrier et sponsors.">
+<meta property="og:description" content="Le concours Miss Enghien. Élection le 6 mars 2027 : candidates, calendrier et sponsors.">
 <meta property="og:url" content="https://www.missenghien.be/">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,7 +46,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,230,22
 .menu a{white-space:nowrap;color:var(--texte2);font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:400}
 .menu a:hover{color:var(--rose)}
 .burger{display:none;background:none;border:1px solid var(--ligne);color:var(--rose);font-size:1.3rem;padding:4px 12px;cursor:pointer;border-radius:2px}
-@media (max-width:1100px){
+@media (max-width:1240px){
   .burger{display:block}
   .menu{position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--noir);border-bottom:1px solid var(--ligne);display:none}
   .menu.ouvert{display:flex}
@@ -64,7 +64,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,230,22
 .losange i{display:block;width:clamp(60px,14vw,120px);height:1px;background:var(--or)}
 .logo-hero{width:clamp(200px,42vw,300px);height:auto;margin:0 auto 24px}
 .logo img{height:52px;width:52px}
-.logo{display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;flex:none}
 .cacher{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pied-logo{width:110px;margin:0 auto 12px}
 .devise{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:300;margin-bottom:24px}
@@ -141,6 +141,10 @@ section.bloc:nth-of-type(even){background:var(--noir2)}
 
 footer{padding:40px 0;text-align:center;border-top:1px solid var(--ligne);color:var(--texte2);font-size:.82rem;letter-spacing:1px}
 footer .logo{display:block;margin-bottom:8px}
+.menu a.lien-page{color:var(--encre);border:1px solid var(--or);padding:6px 12px;font-weight:500}
+.menu a.lien-page:hover{background:var(--encre);color:#fff}
+@media (max-width:1100px){.menu a.lien-page{border:0;border-top:1px solid var(--or)}}
+.badge-junior{display:inline-block;margin:-8px auto 24px;padding:6px 18px;border:1px solid var(--or);color:var(--encre);font-size:.8rem;letter-spacing:6px;text-transform:uppercase;font-weight:500}
 </style>
 </head>
 <body>
@@ -150,7 +154,7 @@ footer .logo{display:block;margin-bottom:8px}
     <a href="#accueil" class="logo"><img src="logo.jpg" alt="Miss Enghien" width="52" height="52"></a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" onclick="var m=document.getElementById('menu');var o=m.classList.toggle('ouvert');this.setAttribute('aria-expanded',o)">☰</button>
     <ul class="menu" id="menu" onclick="if(event.target.tagName==='A'){this.classList.remove('ouvert')}">
-      <li><a href="#concours">Les concours</a></li>
+      <li><a href="#concours">Le concours</a></li>
       <li><a href="#calendrier">Calendrier</a></li>
       <li><a href="#candidates">Candidates</a></li>
       <li><a href="#comite">Comité</a></li>
@@ -158,6 +162,7 @@ footer .logo{display:block;margin-bottom:8px}
       <li><a href="#sponsors">Sponsors</a></li>
       <li><a href="#inscriptions">Inscriptions</a></li>
       <li><a href="#reseaux">Nous suivre</a></li>
+      <li><a href="junior.html" class="lien-page">Miss Enghien Junior</a></li>
     </ul>
   </div>
 </header>
@@ -171,7 +176,7 @@ footer .logo{display:block;margin-bottom:8px}
     <div class="losange" aria-hidden="true"><i></i>
       <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1 L17 9 L9 17 L1 9 Z" fill="none" stroke="#C9A364" stroke-width="1.2"/></svg><i></i></div>
     <p class="devise">Élégance, confiance, rayonnement.</p>
-    <p class="intro">Les concours <strong>Miss Enghien</strong> et <strong>Miss Enghien Junior</strong>.
+    <p class="intro">Le concours de beauté officiel de la ville d'Enghien.
       Grande soirée d'élection le <strong>6 mars 2027</strong>.</p>
     <div class="boutons">
       <a href="#candidates" class="btn plein">Découvrir les candidates</a>
@@ -184,23 +189,16 @@ footer .logo{display:block;margin-bottom:8px}
 <section class="bloc" id="concours">
   <div class="wrap">
     <div class="entete">
-      <span class="etiquette">Les concours</span>
+      <span class="etiquette">Le concours</span>
       <h2>Une aventure avant tout humaine.</h2>
       <p>Bien plus qu'une élection : des mois de coaching, de défilés, de shootings photo et de rencontres,
         pour gagner en confiance et représenter fièrement Enghien.</p>
     </div>
 
-    <div class="grille g2">
-      <div class="carte">
-        <h3>Miss Enghien</h3>
-        <p>Le concours phare de la ville, pour les jeunes femmes qui ont envie de vivre une aventure unique
-          et de devenir l'ambassadrice d'Enghien pendant un an.</p>
-      </div>
-      <div class="carte">
-        <h3>Miss Enghien Junior</h3>
-        <p>La version junior du concours : un cadre bienveillant pour découvrir le défilé, la photo
-          et la scène, accompagnées par une équipe encadrante.</p>
-      </div>
+    <div class="carte" style="max-width:760px;margin:0 auto;text-align:center">
+      <h3>Miss Enghien</h3>
+      <p>Le concours phare de la ville, pour les jeunes femmes qui ont envie de vivre une aventure unique
+        et de devenir l'ambassadrice d'Enghien pendant un an.</p>
     </div>
 
     <div class="valeurs">
@@ -213,7 +211,7 @@ footer .logo{display:block;margin-bottom:8px}
       </div>
     </div>
 
-    <p class="appel">Rendez-vous le 6 mars 2027 pour découvrir qui succédera à nos Miss.</p>
+    <p class="appel">Rendez-vous le 6 mars 2027 pour découvrir qui succédera à notre Miss.</p>
   </div>
 </section>
 
@@ -240,11 +238,6 @@ footer .logo{display:block;margin-bottom:8px}
       <h2>Elles se préparent pour le 6 mars.</h2>
       <p>Portraits à venir : <span class="a-completer">[photos et prénoms des candidates]</span></p>
     </div>
-    <h3 class="sous-titre">Miss Enghien</h3>
-    <div class="grille g3">
-      <div class="mystere">?</div><div class="mystere">?</div><div class="mystere">?</div>
-    </div>
-    <h3 class="sous-titre">Miss Enghien Junior</h3>
     <div class="grille g3">
       <div class="mystere">?</div><div class="mystere">?</div><div class="mystere">?</div>
     </div>
@@ -316,7 +309,7 @@ footer .logo{display:block;margin-bottom:8px}
     </div>
     <div class="carte" style="max-width:720px;margin:0 auto;text-align:center">
       <h3>Rendez-vous pour la prochaine saison</h3>
-      <p>Tu rêves de vivre l'aventure Miss Enghien ou Miss Enghien Junior ? Suis-nous sur les réseaux pour être la première informée de l'ouverture des prochaines inscriptions.</p>
+      <p>Tu rêves de vivre l'aventure Miss Enghien ? Suis-nous sur les réseaux pour être la première informée de l'ouverture des prochaines inscriptions.</p>
       <div class="centre" style="margin-top:24px">
         <a href="#reseaux" class="btn vide">Suivre l'aventure</a>
       </div>
