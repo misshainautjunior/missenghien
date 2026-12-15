@@ -108,7 +108,7 @@ section.bloc:nth-of-type(even){background:var(--noir2)}
 /* Personnes */
 .mystere{aspect-ratio:3/4;border:1px solid var(--ligne);background:linear-gradient(160deg,#fff,var(--noir));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:5rem;color:var(--rose);opacity:.85}
 .personne{text-align:center}
-.personne .photo{aspect-ratio:1;border-radius:50%;border:1px solid var(--rose);background:var(--noir3);display:flex;align-items:center;justify-content:center;color:var(--rose);font-family:var(--serif);font-size:2.4rem;max-width:180px;margin:0 auto 18px}
+.personne .photo{width:100%;object-fit:cover;aspect-ratio:1;border-radius:50%;border:1px solid var(--rose);background:var(--noir3);display:flex;align-items:center;justify-content:center;color:var(--rose);font-family:var(--serif);font-size:2.4rem;max-width:180px;margin:0 auto 18px}
 .personne strong{display:block;font-family:var(--serif);font-size:1.5rem;font-weight:500}
 .personne span{color:var(--rose);font-size:.75rem;letter-spacing:3px;text-transform:uppercase}
 .equipe{margin-top:56px;text-align:center}
@@ -250,8 +250,8 @@ footer .logo{display:block;margin-bottom:8px}
       <h2>Les personnes derrière l'aventure.</h2>
     </div>
     <div class="grille g3" style="max-width:720px;margin:0 auto">
-      <div class="personne"><div class="photo">◇</div><strong class="a-completer">[Prénom]</strong><span>Présidente</span></div>
-      <div class="personne"><div class="photo">◇</div><strong class="a-completer">[Prénom]</strong><span>Co-présidente</span></div>
+      <div class="personne"><img class="photo" src="elodie.jpg" alt="Elodie, présidente du comité" width="180" height="180"><strong>Elodie</strong><span>Présidente du comité</span></div>
+      <div class="personne"><div class="photo">◇</div><strong>Clara</strong><span>Co-présidente du comité</span></div>
     </div>
     <div class="equipe">
       <h3>L'équipe</h3>
