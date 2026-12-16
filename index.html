@@ -219,7 +219,7 @@ header .wrap{max-width:1320px}
 .filtres button{background:#fff;border:1px solid var(--ligne);padding:10px 22px;min-height:44px;font:500 .74rem/1 var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--texte2);cursor:pointer}
 .filtres button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:#fff}
 .photos{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:1000px;margin:0 auto}
-.photos a{flex:0 1 300px}
+.photos a{flex:0 1 230px}
 .photos a{display:block;overflow:hidden;border:1px solid var(--ligne);background:#fff}
 .photos img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;display:block;transition:transform .4s}
 .photos a:hover img{transform:scale(1.03)}
@@ -396,8 +396,8 @@ header .wrap{max-width:1320px}
       <div class="sorties">
         <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><time>Automne 2026</time><h3>Shooting au château</h3><p>Premier shooting officiel des candidates, au château et dans le parc d'Enghien.</p></article>
         <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><span class="avenir">À venir</span><time>3 janvier 2027</time><h3>Shooting robes de soirée</h3><p>Au château d'Enghien, en robes de soirée Velour-Be.</p></article>
-        <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><h3>Shootings avec nos partenaires</h3><p>Plusieurs shootings avec différents partenaires, tout au long de l'année.</p></article>
-        <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><h3>Shooting Bikes Day</h3><p>Avec notre partenaire Bikes Day et nos gagnantes Miss Enghien 2026.</p></article>
+        <article class="sortie"><img class="visuel photo-carte" src="shooting-bikesday-4.jpg" alt="Shooting avec notre partenaire Bikes Day" width="900" height="1350" loading="lazy"><h3>Shootings avec nos partenaires</h3><p>Plusieurs shootings avec différents partenaires, tout au long de l'année.<br><a href="#galerie-partenaires">Voir la galerie →</a></p></article>
+        <article class="sortie"><img class="visuel photo-carte" src="shooting-bikesday-2.jpg" alt="Shooting Bikes Day" width="900" height="1350" loading="lazy"><h3>Shooting Bikes Day</h3><p>Avec notre partenaire Bikes Day et nos gagnantes Miss Enghien 2026.<br><a href="#galerie-partenaires">Voir la galerie →</a></p></article>
         <article class="sortie"><img class="visuel photo-carte" src="shooting-sandy-sasha-1.jpg" alt="Sasha, candidate Miss Enghien 2027, lors du shooting chez Sandy" width="900" height="1350" loading="lazy"><h3>Shooting chez Sandy</h3><p>Chez Sandy, l'une de nos photographes officielles.<br><a href="#galerie-sandy">Voir la galerie →</a></p></article>
       </div>
       <div class="galerie" id="galerie-sandy">
@@ -443,6 +443,21 @@ header .wrap{max-width:1320px}
             <a href="shooting-sandy-laura-1.jpg" target="_blank" rel="noopener"><img src="shooting-sandy-laura-1.jpg" alt="Laura accoudée à une chaise, shooting chez Sandy" width="900" height="1304" loading="lazy"></a>
             <a href="shooting-sandy-laura-2.jpg" target="_blank" rel="noopener"><img src="shooting-sandy-laura-2.jpg" alt="Laura de profil, en tenue noire, shooting chez Sandy" width="900" height="1350" loading="lazy"></a>
             <a href="shooting-sandy-laura-3.jpg" target="_blank" rel="noopener"><img src="shooting-sandy-laura-3.jpg" alt="Laura en portrait, shooting chez Sandy" width="900" height="1227" loading="lazy"></a>
+          </div>
+        </div>
+      </div>
+      <div class="galerie" id="galerie-partenaires">
+        <h3 class="sous-titre-sorties">Shootings avec nos partenaires</h3>
+        <p class="intro-sorties">Des shootings réalisés avec nos partenaires tout au long de l'année.</p>
+        <div class="filtres" role="group" aria-label="Choisir un partenaire">
+          <button type="button" aria-pressed="true" data-album="bikesday">Bikes Day</button>
+        </div>
+        <div class="album" data-album="bikesday">
+          <div class="photos">
+            <a href="shooting-bikesday-1.jpg" target="_blank" rel="noopener"><img src="shooting-bikesday-1.jpg" alt="Casque et moto, shooting Bikes Day" width="900" height="1350" loading="lazy"></a>
+            <a href="shooting-bikesday-2.jpg" target="_blank" rel="noopener"><img src="shooting-bikesday-2.jpg" alt="Accoudée à une moto orange, shooting Bikes Day" width="900" height="1350" loading="lazy"></a>
+            <a href="shooting-bikesday-3.jpg" target="_blank" rel="noopener"><img src="shooting-bikesday-3.jpg" alt="Veste blanche et casque, shooting Bikes Day" width="900" height="1350" loading="lazy"></a>
+            <a href="shooting-bikesday-4.jpg" target="_blank" rel="noopener"><img src="shooting-bikesday-4.jpg" alt="Casque à la main près de la moto, shooting Bikes Day" width="900" height="1350" loading="lazy"></a>
           </div>
         </div>
       </div>
@@ -692,8 +707,7 @@ header .wrap{max-width:1320px}
     const bs=[...g.querySelectorAll('.filtres button')],as=[...g.querySelectorAll('.album')];
     bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));as.forEach(a=>a.hidden=a.dataset.album!==b.dataset.album)}));
   });
-  const lien=document.querySelector('a[href="#galerie-sandy"]');
-  if(lien){lien.addEventListener('click',e=>{e.preventDefault();document.getElementById('galerie-sandy').scrollIntoView({behavior:'smooth',block:'start'})})}
+  document.querySelectorAll('a[href^="#galerie-"]').forEach(l=>l.addEventListener('click',e=>{const c=document.querySelector(l.getAttribute('href'));if(c){e.preventDefault();c.scrollIntoView({behavior:'smooth',block:'start'})}}));
 }
 </script>
 </body>
