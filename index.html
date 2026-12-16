@@ -42,11 +42,11 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,230,22
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{font-family:var(--serif);font-size:1.6rem;color:var(--texte);letter-spacing:2px}
 .logo span{color:var(--rose)}
-.menu{display:flex;gap:22px;list-style:none;margin:0;padding:0}
-.menu a{white-space:nowrap;color:var(--texte2);font-size:.74rem;letter-spacing:2.5px;text-transform:uppercase;font-weight:400}
+.menu{display:flex;align-items:center;gap:20px;list-style:none;margin:0;padding:0}
+.menu a{white-space:nowrap;color:var(--texte2);font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;font-weight:400}
 .menu a:hover{color:var(--rose)}
 .burger{display:none;background:none;border:1px solid var(--ligne);color:var(--rose);font-size:1.3rem;padding:4px 12px;cursor:pointer;border-radius:2px}
-@media (max-width:1240px){
+@media (max-width:1180px){
   .burger{display:block}
   .menu{position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--noir);border-bottom:1px solid var(--ligne);display:none}
   .menu.ouvert{display:flex}
@@ -167,6 +167,17 @@ footer .logo{display:block;margin-bottom:8px}
 .oblig{color:var(--rose)}
 @media (max-width:640px){.form{grid-template-columns:minmax(0,1fr)}}
 [hidden]{display:none!important}
+.tickets{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:8px}
+.ticket{flex:0 1 240px;text-align:center;padding:34px 22px;background:linear-gradient(150deg,#E9CF98,var(--or) 55%,#B88E45);color:var(--encre);border-radius:4px;position:relative;box-shadow:0 10px 24px rgba(181,120,107,.18)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--noir);transform:translateY(-50%)}
+.ticket::before{left:-11px}.ticket::after{right:-11px}
+.ticket b{display:block;font-family:var(--serif);font-size:3rem;font-weight:500;line-height:1}
+.ticket span{display:block;margin-top:10px;font-size:.75rem;letter-spacing:4px;text-transform:uppercase;font-weight:600}
+.engagement{max-width:760px;margin:0 auto;text-align:center;border-top:1px solid var(--or);border-bottom:1px solid var(--or);padding:40px 24px}
+.engagement h3{font-size:2.2rem;margin-bottom:14px}
+.engagement .coeur{font-size:2rem;color:var(--rose);display:block;margin-bottom:10px}
+header .wrap{max-width:1320px}
+@media (max-width:1180px){.menu{align-items:stretch;gap:0}.menu li{width:100%;text-align:center}.menu a.lien-page{display:block;margin:10px 24px 16px;border:1px solid var(--or);padding:14px}}
 </style>
 </head>
 <body>
@@ -177,9 +188,11 @@ footer .logo{display:block;margin-bottom:8px}
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" onclick="var m=document.getElementById('menu');var o=m.classList.toggle('ouvert');this.setAttribute('aria-expanded',o)">☰</button>
     <ul class="menu" id="menu" onclick="if(event.target.tagName==='A'){this.classList.remove('ouvert')}">
       <li><a href="#concours">Le concours</a></li>
+      <li><a href="#tremplin">Golden ticket</a></li>
       <li><a href="#candidates">Candidates</a></li>
       <li><a href="#comite">Comité</a></li>
       <li><a href="#jury">Jury</a></li>
+      <li><a href="#engagement">Solidarité</a></li>
       <li><a href="#sponsors">Sponsors</a></li>
       <li><a href="#inscriptions">Inscription</a></li>
       <li><a href="junior.html" class="lien-page">Miss Enghien Junior</a></li>
@@ -231,6 +244,22 @@ footer .logo{display:block;margin-bottom:8px}
     </div>
 
     <p class="appel">Rendez-vous le 6 mars 2027 pour découvrir qui succédera à notre Miss.</p>
+  </div>
+</section>
+
+<!-- TREMPLIN -->
+<section class="bloc" id="tremplin">
+  <div class="wrap">
+    <div class="entete">
+      <span class="etiquette">Golden ticket · Miss Belgique</span>
+      <h2>Un golden ticket pour Miss Hainaut.</h2>
+      <p>Les 3 premières de Miss Enghien reçoivent un golden ticket.<br>Il leur donne un accès direct aux présélections de Miss Hainaut, en route vers Miss Belgique.</p>
+    </div>
+    <div class="tickets">
+      <div class="ticket"><b>1<sup>re</sup></b><span>Golden ticket</span></div>
+      <div class="ticket"><b>2<sup>e</sup></b><span>Golden ticket</span></div>
+      <div class="ticket"><b>3<sup>e</sup></b><span>Golden ticket</span></div>
+    </div>
   </div>
 </section>
 
@@ -309,6 +338,22 @@ footer .logo{display:block;margin-bottom:8px}
   </div>
 </section>
 
+
+<!-- ENGAGEMENT -->
+<section class="bloc" id="engagement">
+  <div class="wrap">
+    <div class="entete">
+      <span class="etiquette">Solidarité</span>
+      <h2>Ensemble pour une belle cause.</h2>
+    </div>
+    <div class="engagement">
+      <span class="coeur" aria-hidden="true">♡</span>
+      <h3>Math &amp; Moi</h3>
+      <p>Cette année, nous soutenons l'association belge Math &amp; Moi.<br>Elle accompagne les enfants atteints d'un cancer et leurs familles.<br>Activités, cadeaux et aide financière : chaque geste compte.</p>
+      <div class="centre" style="margin-top:22px"><a href="https://mathetmoi.be" class="btn vide" target="_blank" rel="noopener">Découvrir Math &amp; Moi</a></div>
+    </div>
+  </div>
+</section>
 
 <!-- SPONSORS -->
 <section class="bloc" id="sponsors">
