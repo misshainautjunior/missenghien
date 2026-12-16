@@ -46,7 +46,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,230,22
 .menu a{white-space:nowrap;color:var(--texte2);font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;font-weight:400}
 .menu a:hover{color:var(--rose)}
 .burger{display:none;background:none;border:1px solid var(--ligne);color:var(--rose);font-size:1.3rem;padding:4px 12px;cursor:pointer;border-radius:2px}
-@media (max-width:1180px){
+@media (max-width:1279px){
   .burger{display:block}
   .menu{position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--noir);border-bottom:1px solid var(--ligne);display:none}
   .menu.ouvert{display:flex}
@@ -177,9 +177,41 @@ footer .logo{display:block;margin-bottom:8px}
 .engagement h3{font-size:2.2rem;margin-bottom:14px}
 .engagement .coeur{font-size:2rem;color:var(--rose);display:block;margin-bottom:10px}
 header .wrap{max-width:1320px}
-@media (max-width:1180px){.menu{align-items:stretch;gap:0}.menu li{width:100%;text-align:center}.menu a.lien-page{display:block;margin:10px 24px 16px;border:1px solid var(--or);padding:14px}}
+@media (max-width:1279px){.menu{align-items:stretch;gap:0}.menu li{width:100%;text-align:center}.menu a.lien-page{display:block;margin:10px 24px 16px;border:1px solid var(--or);padding:14px}}
 .ticket.ticket-coeur{background:linear-gradient(150deg,#2a2220,var(--encre) 60%,#3a2e2a);color:#E9CF98}
 @media (max-width:640px){.tickets{gap:16px}.ticket{flex:0 1 calc(50% - 8px);padding:26px 12px}.ticket b{font-size:2.4rem}.ticket span{letter-spacing:2px;font-size:.66rem}}
+.presse{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));max-width:1100px;margin:0 auto}
+.article{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--ligne);padding:28px 26px;color:var(--texte);transition:.25s}
+.article:hover{border-color:var(--or);box-shadow:0 10px 24px rgba(181,120,107,.15);color:var(--texte)}
+.article .media{font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:600}
+.article h3{font-size:1.5rem;line-height:1.2}
+.article .meta{font-size:.85rem;color:var(--texte2)}
+.article .lire{margin-top:auto;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--encre);font-weight:500}
+.palmares{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));max-width:900px;margin:0 auto}
+.laureate{background:#fff;border:1px solid var(--ligne);padding:32px 24px;text-align:center}
+.laureate .titre{display:block;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:600}
+.laureate strong{display:block;font-family:var(--serif);font-size:1.8rem;font-weight:500;margin:12px 0 4px}
+.laureate span.lieu{color:var(--texte2)}
+.laureate.couronnee{border-color:var(--or);box-shadow:0 12px 28px rgba(201,163,100,.22)}
+.laureate.couronnee .couronne{display:block;font-size:1.6rem;color:var(--or);line-height:1;margin-bottom:8px}
+.laureate .apres{display:block;margin-top:14px;padding-top:12px;border-top:1px solid var(--ligne);font-size:.88rem;color:var(--texte2)}
+.onglets{display:flex;justify-content:center;gap:0;margin:-20px auto 40px;border-bottom:1px solid var(--ligne);max-width:560px}
+.onglets button{flex:1;background:none;border:0;border-bottom:2px solid transparent;padding:14px 10px;font:500 .74rem/1.3 var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--texte2);cursor:pointer;min-height:48px}
+.onglets button[aria-selected="true"]{color:var(--encre);border-bottom-color:var(--or)}
+.onglets button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+.intro-sorties{text-align:center;color:var(--texte2);max-width:640px;margin:0 auto 32px}
+.sorties{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.sorties .sortie{flex:0 1 calc(25% - 15px);min-width:230px}
+@media (max-width:560px){.sorties .sortie{flex-basis:100%}}
+.sortie{background:#fff;border:1px solid var(--ligne)}
+.sous-titre-sorties{text-align:center;font-size:1.9rem;font-style:italic;font-weight:300;margin:44px 0 24px}
+.sortie{position:relative}
+.avenir{position:absolute;top:14px;left:14px;background:var(--encre);color:#E9CF98;font-size:.66rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;padding:6px 10px}
+.sortie .visuel{aspect-ratio:4/3;background:linear-gradient(160deg,#fff,var(--noir));display:flex;align-items:center;justify-content:center;color:var(--or);font-size:2.2rem}
+.sortie time{display:block;padding:20px 22px 0;font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:600}
+.sortie h3{padding:6px 22px 0;font-size:1.5rem}
+.sortie .visuel+h3{padding-top:20px}
+.sortie p{padding:6px 22px 22px;margin:0;color:var(--texte2)}
 </style>
 </head>
 <body>
@@ -196,6 +228,7 @@ header .wrap{max-width:1320px}
       <li><a href="#jury">Jury</a></li>
       <li><a href="#engagement">Solidarité</a></li>
       <li><a href="#sponsors">Sponsors</a></li>
+      <li><a href="#presse">Presse</a></li>
       <li><a href="#inscriptions">Inscription</a></li>
       <li><a href="junior.html" class="lien-page">Miss Enghien Junior</a></li>
     </ul>
@@ -266,6 +299,22 @@ header .wrap{max-width:1320px}
   </div>
 </section>
 
+<!-- PALMARES -->
+<section class="bloc" id="palmares">
+  <div class="wrap">
+    <div class="entete">
+      <span class="etiquette">Palmarès</span>
+      <h2>Les gagnantes 2026.</h2>
+      <p>Première édition de Miss Enghien, le 2 mai 2026.<br>17 candidates étaient en lice.<br>Nos trois lauréates ont poursuivi l'aventure vers Miss Belgique.</p>
+    </div>
+    <div class="palmares">
+      <div class="laureate couronnee"><span class="couronne" aria-hidden="true">♛</span><span class="titre">Miss Enghien 2026</span><strong>Talyssa Wielant</strong><span class="lieu">Petit-Enghien</span><span class="apres">Top 44 de Miss Belgique.</span></div>
+      <div class="laureate"><span class="titre">1<sup>re</sup> dauphine</span><strong>Isaline Dubois</strong><span class="lieu">Lessines</span><span class="apres">Élue 1<sup>re</sup> dauphine Miss Hainaut 2027.<br>Finaliste Miss Belgique.</span></div>
+      <div class="laureate"><span class="titre">2<sup>e</sup> dauphine</span><strong>Zoé Ghysels</strong><span class="lieu">Hoves</span><span class="apres">A participé à Miss Hainaut.</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- CALENDRIER -->
 <section class="bloc" id="calendrier">
   <div class="wrap">
@@ -289,9 +338,14 @@ header .wrap{max-width:1320px}
       <h2>Elles se préparent pour le 6 mars.</h2>
       <p>14 candidates en lice.<br>Portraits à venir.</p>
     </div>
+    <div class="onglets" role="tablist" aria-label="Candidates">
+      <button role="tab" id="tab-cand" aria-controls="pan-cand" aria-selected="true">Les candidates</button>
+      <button role="tab" id="tab-sorties" aria-controls="pan-sorties" aria-selected="false">Nos sorties &amp; shootings</button>
+    </div>
+    <div role="tabpanel" id="pan-cand" aria-labelledby="tab-cand">
     <div class="grille g4 candidates">
       <div class="candidate"><div class="mystere">L</div><strong>Louana</strong></div>
-      <div class="candidate"><div class="mystere">N</div><strong>Noemie</strong></div>
+      <div class="candidate"><div class="mystere">N</div><strong>Noémie</strong></div>
       <div class="candidate"><div class="mystere">A</div><strong>Amélia</strong></div>
       <div class="candidate"><div class="mystere">E</div><strong>Eloïse</strong></div>
       <div class="candidate"><div class="mystere">A</div><strong>Amalia</strong></div>
@@ -304,6 +358,24 @@ header .wrap{max-width:1320px}
       <div class="candidate"><div class="mystere">O</div><strong>Océane</strong></div>
       <div class="candidate"><div class="mystere">E</div><strong>Eliza</strong></div>
       <div class="candidate"><div class="mystere">G</div><strong>Gabrielle</strong></div>
+    </div>
+    </div>
+    <div role="tabpanel" id="pan-sorties" aria-labelledby="tab-sorties" hidden>
+      <p class="intro-sorties">Tout au long de l'année, les candidates vivent des moments forts ensemble.<br>Shootings, sorties, ateliers et événements : suivez l'aventure.</p>
+      <h3 class="sous-titre-sorties">Nos shootings</h3>
+      <div class="sorties">
+        <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><time>Automne 2026</time><h3>Shooting au château</h3><p>Premier shooting officiel des candidates, au château et dans le parc d'Enghien.</p></article>
+        <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><span class="avenir">À venir</span><time>3 janvier 2027</time><h3>Shooting robes de soirée</h3><p>Au château d'Enghien, en robes de soirée Velour-Be.</p></article>
+        <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><h3>Shootings avec nos partenaires</h3><p>Plusieurs shootings avec différents partenaires, tout au long de l'année.</p></article>
+        <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><h3>Shooting Bikes Day</h3><p>Avec notre partenaire Bikes Day et nos gagnantes Miss Enghien 2026.</p></article>
+        <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><h3>Shooting chez Sandy</h3><p>Chez Sandy, l'une de nos photographes officielles.</p></article>
+      </div>
+      <h3 class="sous-titre-sorties">Nos sorties et événements</h3>
+      <div class="sorties">
+        <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><time>24 octobre 2026</time><h3>Remise des écharpes</h3><p>Les quatorze candidates reçoivent leur écharpe officielle à l'hôtel de ville d'Enghien.</p></article>
+        <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><span class="avenir">À venir</span><time>Du 1er au 6 mars 2027</time><h3>Semaine de répétitions</h3><p>Chorégraphies et défilés avant la grande soirée.</p></article>
+      </div>
+      <p class="intro-sorties" style="margin-top:28px">D'autres sorties arrivent bientôt.<br>Retrouvez tout sur <a href="https://www.instagram.com/miss_enghien/" target="_blank" rel="noopener">Instagram @miss_enghien</a>.</p>
     </div>
   </div>
 </section>
@@ -378,6 +450,59 @@ header .wrap{max-width:1320px}
   </div>
 </section>
 
+
+<!-- PRESSE -->
+<section class="bloc" id="presse">
+  <div class="wrap">
+    <div class="entete">
+      <span class="etiquette">Presse</span>
+      <h2>Ils parlent de nous.</h2>
+    </div>
+    <div class="presse">
+      <a class="article" href="https://www.dhnet.be/regions/tournai-ath-mouscron/pays-vert/2026/10/28/quatorze-candidates-en-lice-pour-miss-enghien-2027-le-concours-soutiendra-aussi-lasbl-math-et-moi-3RHHZ42QHFHKVEA2JNHU6J3774/" target="_blank" rel="noopener">
+        <span class="media">La DH</span>
+        <h3>Quatorze candidates en lice pour Miss Enghien 2027 : le concours soutiendra aussi l&#39;ASBL Math et Moi</h3>
+        <span class="meta">28 octobre 2026</span>
+        <span class="lire">Lire l'article →</span>
+      </a>
+      <a class="article" href="https://www.lavenir.net/regions/wallonie-picarde/enghien/2026/10/27/miss-enghien-2027-quatorze-candidates-seront-en-lice-en-mai-prochain-JMFW2HAI6BEQTNURI7745FFQEM/" target="_blank" rel="noopener">
+        <span class="media">L'Avenir</span>
+        <h3>Miss Enghien 2027 : quatorze candidates en lice</h3>
+        <span class="meta">27 octobre 2026</span>
+        <span class="lire">Lire l'article →</span>
+      </a>
+      <a class="article" href="https://www.notele.be/si103-media167364-miss-enghien-2027-une-categorie-junior-lancee-en-parallele-du-concours.html" target="_blank" rel="noopener">
+        <span class="media">Notélé</span>
+        <h3>Miss Enghien 2027 : une catégorie Junior lancée en parallèle du concours</h3>
+        <span class="lire">Lire l'article →</span>
+      </a>
+      <a class="article" href="https://www.info-lux.com/miss-hainaut-2027-isaline-dubois/portrait/mode-portrait/miss/miss-belgique-2027/" target="_blank" rel="noopener">
+        <span class="media">info-lux</span>
+        <h3>Isaline Dubois, candidate Miss Hainaut 2027 grâce à son golden ticket Miss Enghien</h3>
+        <span class="meta">10 août 2026</span>
+        <span class="lire">Lire le portrait →</span>
+      </a>
+      <a class="article" href="https://www.notele.be/si103-media164919-decouvrez-le-palmares-de-la-premiere-edition-de-miss-enghien.html" target="_blank" rel="noopener">
+        <span class="media">Notélé</span>
+        <h3>Découvrez le palmarès de la première édition de Miss Enghien</h3>
+        <span class="meta">3 mai 2026</span>
+        <span class="lire">Lire l'article →</span>
+      </a>
+      <a class="article" href="https://www.notele.be/it61-media164941-miss-enghien-une-premiere-edition-de-prestige.html" target="_blank" rel="noopener">
+        <span class="media">Notélé · Reportage vidéo</span>
+        <h3>Miss Enghien : une première édition de prestige</h3>
+        <span class="meta">3 mai 2026</span>
+        <span class="lire">Voir le reportage →</span>
+      </a>
+      <a class="article" href="https://www.dhnet.be/regions/tournai-ath-mouscron/pays-vert/2025/12/08/enghien-aura-son-ambassadrice-de-charme-en-2026-oui-lelection-dune-miss-a-encore-du-sens-OV37HNKS65CXVL7W7SPMLU537I/" target="_blank" rel="noopener">
+        <span class="media">La DH</span>
+        <h3>Enghien aura son ambassadrice de charme en 2026 : « Oui, l&#39;élection d&#39;une miss a encore du sens »</h3>
+        <span class="meta">8 décembre 2025</span>
+        <span class="lire">Lire l'article →</span>
+      </a>
+    </div>
+  </div>
+</section>
 
 <!-- INSCRIPTIONS -->
 <section class="bloc" id="inscriptions">
@@ -475,6 +600,13 @@ header .wrap{max-width:1320px}
     n.addEventListener('change',maj);maj();
     f.addEventListener('submit',()=>{const t=new Date();document.getElementById('date-inscription').value=t.toLocaleDateString('fr-BE')});
   }
+}
+</script>
+<script>
+{
+  const tabs=[...document.querySelectorAll('.onglets [role=tab]')];
+  const show=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];show(n);n.focus()}})});
 }
 </script>
 </body>
