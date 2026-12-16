@@ -212,6 +212,17 @@ header .wrap{max-width:1320px}
 .sortie h3{padding:6px 22px 0;font-size:1.5rem}
 .sortie .visuel+h3{padding-top:20px}
 .sortie p{padding:6px 22px 22px;margin:0;color:var(--texte2)}
+.sortie img.visuel{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;display:block}
+.sortie p a{color:var(--rose);font-size:.85rem}
+.galerie{margin-top:10px}
+.filtres{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 26px}
+.filtres button{background:#fff;border:1px solid var(--ligne);padding:10px 22px;min-height:44px;font:500 .74rem/1 var(--sans);letter-spacing:2px;text-transform:uppercase;color:var(--texte2);cursor:pointer}
+.filtres button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:#fff}
+.photos{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:1000px;margin:0 auto}
+.photos a{flex:0 1 300px}
+.photos a{display:block;overflow:hidden;border:1px solid var(--ligne);background:#fff}
+.photos img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;display:block;transition:transform .4s}
+.photos a:hover img{transform:scale(1.03)}
 </style>
 </head>
 <body>
@@ -368,7 +379,28 @@ header .wrap{max-width:1320px}
         <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><span class="avenir">À venir</span><time>3 janvier 2027</time><h3>Shooting robes de soirée</h3><p>Au château d'Enghien, en robes de soirée Velour-Be.</p></article>
         <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><h3>Shootings avec nos partenaires</h3><p>Plusieurs shootings avec différents partenaires, tout au long de l'année.</p></article>
         <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><h3>Shooting Bikes Day</h3><p>Avec notre partenaire Bikes Day et nos gagnantes Miss Enghien 2026.</p></article>
-        <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><h3>Shooting chez Sandy</h3><p>Chez Sandy, l'une de nos photographes officielles.</p></article>
+        <article class="sortie"><img class="visuel photo-carte" src="shooting-sandy-sasha-1.jpg" alt="Sasha, candidate Miss Enghien 2027, lors du shooting chez Sandy" width="900" height="1350" loading="lazy"><h3>Shooting chez Sandy</h3><p>Chez Sandy, l'une de nos photographes officielles.<br><a href="#galerie-sandy">Voir la galerie →</a></p></article>
+      </div>
+      <div class="galerie" id="galerie-sandy">
+        <h3 class="sous-titre-sorties">Shooting chez Sandy</h3>
+        <p class="intro-sorties">Photos : Sandy, photographe officielle Miss Enghien.</p>
+        <div class="filtres" role="group" aria-label="Choisir une candidate">
+          <button type="button" aria-pressed="true" data-album="sasha">Sasha</button>
+          <button type="button" aria-pressed="false" data-album="kelly">Kelly</button>
+        </div>
+        <div class="album" data-album="sasha">
+          <div class="photos">
+            <a href="shooting-sandy-sasha-1.jpg" target="_blank" rel="noopener"><img src="shooting-sandy-sasha-1.jpg" alt="Sasha en portrait, shooting chez Sandy" width="900" height="1350" loading="lazy"></a>
+            <a href="shooting-sandy-sasha-2.jpg" target="_blank" rel="noopener"><img src="shooting-sandy-sasha-2.jpg" alt="Sasha assise sur une chaise, shooting chez Sandy" width="900" height="1350" loading="lazy"></a>
+          </div>
+        </div>
+        <div class="album" data-album="kelly" hidden>
+          <div class="photos">
+            <a href="shooting-sandy-kelly-1.jpg" target="_blank" rel="noopener"><img src="shooting-sandy-kelly-1.jpg" alt="Kelly en gros plan, shooting chez Sandy" width="900" height="1350" loading="lazy"></a>
+            <a href="shooting-sandy-kelly-2.jpg" target="_blank" rel="noopener"><img src="shooting-sandy-kelly-2.jpg" alt="Kelly de profil en robe noire, shooting chez Sandy" width="900" height="1314" loading="lazy"></a>
+            <a href="shooting-sandy-kelly-3.jpg" target="_blank" rel="noopener"><img src="shooting-sandy-kelly-3.jpg" alt="Kelly souriante, assise sur une chaise, shooting chez Sandy" width="900" height="1350" loading="lazy"></a>
+          </div>
+        </div>
       </div>
       <h3 class="sous-titre-sorties">Nos sorties et événements</h3>
       <div class="sorties">
@@ -607,6 +639,16 @@ header .wrap{max-width:1320px}
   const tabs=[...document.querySelectorAll('.onglets [role=tab]')];
   const show=t=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
   tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t));t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];show(n);n.focus()}})});
+}
+</script>
+<script>
+{
+  document.querySelectorAll('.galerie').forEach(g=>{
+    const bs=[...g.querySelectorAll('.filtres button')],as=[...g.querySelectorAll('.album')];
+    bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));as.forEach(a=>a.hidden=a.dataset.album!==b.dataset.album)}));
+  });
+  const lien=document.querySelector('a[href="#galerie-sandy"]');
+  if(lien){lien.addEventListener('click',e=>{e.preventDefault();document.getElementById('galerie-sandy').scrollIntoView({behavior:'smooth',block:'start'})})}
 }
 </script>
 </body>
