@@ -145,6 +145,21 @@ footer .logo{display:block;margin-bottom:8px}
 .menu a.lien-page:hover{background:var(--encre);color:#fff}
 @media (max-width:1100px){.menu a.lien-page{border:0;border-top:1px solid var(--or)}}
 .badge-junior{display:inline-block;margin:-8px auto 24px;padding:6px 18px;border:1px solid var(--or);color:var(--encre);font-size:.8rem;letter-spacing:6px;text-transform:uppercase;font-weight:500}
+.form{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+.form .plein-l{grid-column:1/-1}
+.form h4{grid-column:1/-1;margin:14px 0 0;font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--rose);border-bottom:1px solid var(--ligne);padding-bottom:6px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--texte2);font-weight:500}
+.form input,.form textarea,.form select{font:inherit;font-size:16px;text-transform:none;letter-spacing:0;color:var(--texte);background:#fff;border:1px solid var(--ligne);padding:12px 14px;border-radius:2px;min-height:46px}
+.form textarea{min-height:120px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:2px solid var(--or);outline-offset:1px;border-color:var(--or)}
+.form input[type=file]{padding:10px;background:var(--noir2)}
+.form .case{flex-direction:row;align-items:flex-start;gap:12px;text-transform:none;letter-spacing:0;font-size:.92rem;font-weight:400;line-height:1.5}
+.form .case input{min-height:0;width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--encre)}
+.form .aide{grid-column:1/-1;margin:-8px 0 0;font-size:.85rem;color:var(--texte2)}
+.form .envoi{grid-column:1/-1;text-align:center;margin-top:10px}
+.form button{cursor:pointer;font-family:var(--sans)}
+.oblig{color:var(--rose)}
+@media (max-width:640px){.form{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -177,7 +192,7 @@ footer .logo{display:block;margin-bottom:8px}
     <p class="intro">Le concours junior de la ville d'Enghien.<br>Élection : <strong class="a-completer">[date]</strong>.</p>
     <div class="boutons">
       <a href="#candidates" class="btn plein">Découvrir les candidates</a>
-      <a href="https://www.instagram.com/" class="btn vide" target="_blank" rel="noopener">Suivre sur Instagram</a>
+      <a href="#inscriptions" class="btn vide">Je m'inscris</a>
     </div>
   </div>
 </section>
@@ -219,7 +234,7 @@ footer .logo{display:block;margin-bottom:8px}
       <h2>Les grandes étapes.</h2>
     </div>
     <div class="etapes">
-      <div class="etape"><h3>Inscriptions</h3><p><span class="a-completer">[dates ou statut]</span></p></div>
+      <div class="etape"><h3>Inscriptions</h3><p>Ouvertes toute l'année.</p></div>
       <div class="etape"><h3>Préparation</h3><p>Ateliers, répétitions, défilés et shootings photo.</p></div>
       <div class="etape"><h3>Soirée d'élection</h3><p><span class="a-completer">[date et lieu]</span></p></div>
     </div>
@@ -281,8 +296,40 @@ footer .logo{display:block;margin-bottom:8px}
   <div class="wrap">
     <div class="entete">
       <span class="etiquette">Inscription</span>
-      <h2><span class="a-completer">[Inscriptions ouvertes ou clôturées ?]</span></h2>
-      <p>Pour Miss Enghien Junior, l'accord d'un parent ou tuteur légal est obligatoire.</p>
+      <h2>Pose ta candidature.</h2>
+      <p>Les inscriptions à Miss Enghien Junior sont ouvertes toute l'année.<br>Remplis le formulaire ci-dessous avec un parent.<br>Nous te recontactons pour la suite.</p>
+    </div>
+    <div class="carte" style="max-width:860px;margin:0 auto">
+      <p class="aide" style="margin:0 0 6px;color:var(--texte2)">Les champs marqués <span class="oblig">*</span> sont obligatoires.</p>
+      <form class="form" action="https://formsubmit.co/missenghien@gmail.com" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="Nouvelle inscription Miss Enghien Junior">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://missenghien.be/merci">
+        <input type="hidden" name="Concours" value="Miss Enghien Junior">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <h4>La candidate</h4>
+        <label><span>Prénom <span class="oblig">*</span></span><input type="text" name="Prénom" required autocomplete="given-name"></label>
+        <label><span>Nom <span class="oblig">*</span></span><input type="text" name="Nom" required autocomplete="family-name"></label>
+        <label><span>Date de naissance <span class="oblig">*</span></span><input type="date" name="Date de naissance" required></label>
+        <label><span>Taille (cm) <span class="oblig">*</span></span><input type="number" name="Taille (cm)" required min="100" max="220"></label>
+        <label class="plein-l"><span>Adresse <span class="oblig">*</span></span><input type="text" name="Adresse" required autocomplete="street-address"></label>
+        <label><span>Code postal <span class="oblig">*</span></span><input type="text" name="Code postal" required autocomplete="postal-code"></label>
+        <label><span>Localité <span class="oblig">*</span></span><input type="text" name="Localité" required autocomplete="address-level2"></label>
+        <label class="plein-l"><span>École <span class="oblig">*</span></span><input type="text" name="École" required></label>
+        <label class="plein-l"><span>Loisirs et passions <span class="oblig">*</span></span><input type="text" name="Loisirs et passions" required></label>
+        <label class="plein-l"><span>Motivation : pourquoi veux-tu participer ? <span class="oblig">*</span></span><textarea name="Motivation" required></textarea></label>
+        <h4>Photos</h4>
+        <label><span>Photo 1 (portrait) <span class="oblig">*</span></span><input type="file" name="Photo 1" required accept="image/*"></label>
+        <label><span>Photo 2 (en pied) <span class="oblig">*</span></span><input type="file" name="Photo 2" required accept="image/*"></label>
+        <p class="aide">Formats photo : JPG ou PNG.<br>Les deux photos ensemble ne doivent pas dépasser 10 Mo.</p>
+        <h4>Parent ou tuteur légal</h4>
+        <label class="plein-l"><span>Prénom et nom du parent <span class="oblig">*</span></span><input type="text" name="Parent - Prénom et nom" required></label>
+        <label><span>Téléphone du parent <span class="oblig">*</span></span><input type="tel" name="Parent - Téléphone" required></label>
+        <label><span>E-mail du parent <span class="oblig">*</span></span><input type="email" name="email" required></label>
+        <label class="plein-l case"><input type="checkbox" name="Accord parental" value="Oui" required><span>Je suis le parent ou le tuteur légal de la candidate et j'autorise sa participation à Miss Enghien Junior. <span class="oblig">*</span></span></label>
+        <label class="plein-l case"><input type="checkbox" name="Accord données" value="Oui" required><span>J'accepte que ces informations soient utilisées par le comité Miss Enghien uniquement pour traiter cette inscription. <span class="oblig">*</span></span></label>
+        <div class="envoi"><button type="submit" class="btn plein">Envoyer mon inscription</button></div>
+      </form>
     </div>
   </div>
 </section>

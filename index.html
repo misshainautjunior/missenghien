@@ -151,6 +151,22 @@ footer .logo{display:block;margin-bottom:8px}
 .candidate{text-align:center}
 .candidate .mystere{font-size:4rem;margin-bottom:14px}
 .candidate strong{font-family:var(--serif);font-size:1.5rem;font-weight:500}
+.form{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+.form .plein-l{grid-column:1/-1}
+.form h4{grid-column:1/-1;margin:14px 0 0;font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--rose);border-bottom:1px solid var(--ligne);padding-bottom:6px}
+.form label{display:flex;flex-direction:column;gap:6px;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--texte2);font-weight:500}
+.form input,.form textarea,.form select{font:inherit;font-size:16px;text-transform:none;letter-spacing:0;color:var(--texte);background:#fff;border:1px solid var(--ligne);padding:12px 14px;border-radius:2px;min-height:46px}
+.form textarea{min-height:120px;resize:vertical}
+.form input:focus,.form textarea:focus{outline:2px solid var(--or);outline-offset:1px;border-color:var(--or)}
+.form input[type=file]{padding:10px;background:var(--noir2)}
+.form .case{flex-direction:row;align-items:flex-start;gap:12px;text-transform:none;letter-spacing:0;font-size:.92rem;font-weight:400;line-height:1.5}
+.form .case input{min-height:0;width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--encre)}
+.form .aide{grid-column:1/-1;margin:-8px 0 0;font-size:.85rem;color:var(--texte2)}
+.form .envoi{grid-column:1/-1;text-align:center;margin-top:10px}
+.form button{cursor:pointer;font-family:var(--sans)}
+.oblig{color:var(--rose)}
+@media (max-width:640px){.form{grid-template-columns:minmax(0,1fr)}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -183,7 +199,7 @@ footer .logo{display:block;margin-bottom:8px}
     <p class="intro">Le concours de beauté officiel de la ville d'Enghien.<br>Grande soirée d'élection le <strong>6 mars 2027</strong>.</p>
     <div class="boutons">
       <a href="#candidates" class="btn plein">Découvrir les candidates</a>
-      <a href="https://www.instagram.com/" class="btn vide" target="_blank" rel="noopener">Suivre sur Instagram</a>
+      <a href="#inscriptions" class="btn vide">Je m'inscris</a>
     </div>
   </div>
 </section>
@@ -226,7 +242,7 @@ footer .logo{display:block;margin-bottom:8px}
       <h2>Les grandes étapes.</h2>
     </div>
     <div class="etapes">
-      <div class="etape"><h3>Inscriptions clôturées</h3><p>Nos candidates sont connues.<br>Prochaines inscriptions : saison suivante.</p></div>
+      <div class="etape"><h3>Inscriptions</h3><p>Ouvertes toute l'année, via le formulaire en ligne.<br>Les candidates 2027 sont connues.</p></div>
       <div class="etape"><h3>Préparation</h3><p>Coaching, répétitions, défilés et shootings photo.<br>En cours.</p></div>
       <div class="etape"><h3>Soirée d'élection</h3><p><strong>6 mars 2027</strong> · <span class="a-completer">[lieu]</span></p></div>
     </div>
@@ -320,15 +336,54 @@ footer .logo{display:block;margin-bottom:8px}
   <div class="wrap">
     <div class="entete">
       <span class="etiquette">Inscription</span>
-      <h2>Les inscriptions sont clôturées.</h2>
-      <p>Merci à toutes celles qui ont tenté l'aventure !<br>Les candidates de cette édition sont désormais connues.</p>
+      <h2>Formulaire d'inscription Miss Enghien.</h2>
+      <p>Le concours Miss Enghien vise à mettre en valeur l'élégance, la personnalité et l'engagement des jeunes femmes de la région d'Enghien.<br>Les inscriptions sont ouvertes toute l'année.<br>Remplis soigneusement ce formulaire pour valider ton inscription.</p>
     </div>
-    <div class="carte" style="max-width:720px;margin:0 auto;text-align:center">
-      <h3>Rendez-vous pour la prochaine saison</h3>
-      <p>Tu rêves de vivre l'aventure Miss Enghien ?<br>Suis-nous sur les réseaux pour être la première informée de l'ouverture des prochaines inscriptions.</p>
-      <div class="centre" style="margin-top:24px">
-        <a href="#reseaux" class="btn vide">Suivre l'aventure</a>
-      </div>
+    <div class="carte" style="max-width:860px;margin:0 auto">
+      <p class="aide" style="margin:0 0 6px;color:var(--texte2)">Les champs marqués <span class="oblig">*</span> sont obligatoires.</p>
+      <form class="form" id="form-inscription" action="https://formsubmit.co/missenghien@gmail.com" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="_subject" value="Nouvelle inscription Miss Enghien">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://missenghien.be/merci">
+        <input type="hidden" name="Date d'inscription" id="date-inscription" value="">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <h4>Tes informations</h4>
+        <label><span>Nom <span class="oblig">*</span></span><input type="text" name="Nom" required autocomplete="family-name"></label>
+        <label><span>Prénom <span class="oblig">*</span></span><input type="text" name="Prénom" required autocomplete="given-name"></label>
+        <label><span>Date de naissance <span class="oblig">*</span></span><input type="date" name="Date de naissance" required id="naissance"></label>
+        <label><span>Âge</span><input type="text" name="Âge" id="age" readonly tabindex="-1" placeholder="Calculé automatiquement"></label>
+        <p class="aide" id="age-hors" hidden>Attention : il faut avoir entre 17 et 25 ans pour participer.</p>
+        <label class="plein-l"><span>Adresse complète <span class="oblig">*</span></span><input type="text" name="Adresse complète" required autocomplete="street-address" placeholder="Rue, numéro, code postal, localité"></label>
+        <label><span>Téléphone <span class="oblig">*</span></span><input type="tel" name="Téléphone" required autocomplete="tel"></label>
+        <label><span>Adresse e-mail <span class="oblig">*</span></span><input type="email" name="email" required autocomplete="email"></label>
+        <label class="plein-l"><span>Réseaux sociaux <span style="text-transform:none;letter-spacing:0;font-weight:400">(facultatif)</span></span><input type="text" name="Réseaux sociaux" placeholder="Instagram, Facebook, TikTok…"></label>
+        <label><span>Taille / Mensurations <span class="oblig">*</span></span><input type="text" name="Taille / Mensurations" required></label>
+        <label><span>Profession / Études <span class="oblig">*</span></span><input type="text" name="Profession / Études" required></label>
+        <label class="plein-l"><span>Loisirs et centres d'intérêt <span class="oblig">*</span></span><input type="text" name="Loisirs et centres d'intérêt" required></label>
+        <label class="plein-l"><span>Motivation pour participer à Miss Enghien <span class="oblig">*</span></span><textarea name="Motivation" required></textarea></label>
+        <h4>Photos</h4>
+        <label><span>Photo 1 (portrait) <span style="text-transform:none;letter-spacing:0;font-weight:400">(facultatif)</span></span><input type="file" name="Photo 1" accept="image/*"></label>
+        <label><span>Photo 2 (en pied) <span style="text-transform:none;letter-spacing:0;font-weight:400">(facultatif)</span></span><input type="file" name="Photo 2" accept="image/*"></label>
+        <p class="aide">Formats JPG ou PNG.<br>Les deux photos ensemble ne doivent pas dépasser 10 Mo.</p>
+        <div class="plein-l form" id="bloc-parent" hidden style="margin:0">
+        <h4>Autorisation parentale</h4>
+        <p class="aide">La candidate est mineure : un parent ou tuteur légal doit autoriser sa participation.</p>
+        <label class="plein-l"><span>Nom et prénom du parent ou tuteur <span class="oblig">*</span></span><input type="text" name="Parent - Nom et prénom" required data-parent></label>
+        <label><span>Téléphone du parent <span class="oblig">*</span></span><input type="tel" name="Parent - Téléphone" required data-parent></label>
+        <label><span>E-mail du parent <span class="oblig">*</span></span><input type="email" name="Parent - E-mail" required data-parent></label>
+        <label class="plein-l case"><input type="checkbox" name="Autorisation parentale" value="Oui" data-parent><span>Je suis le parent ou le tuteur légal de la candidate et j'autorise sa participation à Miss Enghien. <span class="oblig">*</span></span></label>
+        </div>
+        <h4>Conditions de participation</h4>
+        <ul class="liste plein-l" style="columns:1;margin:0">
+          <li>Avoir entre 17 et 25 ans</li>
+          <li>Être célibataire</li>
+          <li>Être sans enfants</li>
+        </ul>
+        <label class="plein-l case"><input type="checkbox" name="Conditions de participation" value="Je certifie remplir les conditions" required><span>Je certifie remplir les conditions de participation. <span class="oblig">*</span></span></label>
+        <label class="plein-l case"><input type="checkbox" name="Accord données" value="Oui" required><span>J'accepte que ces informations soient utilisées par le comité Miss Enghien uniquement pour traiter mon inscription. <span class="oblig">*</span></span></label>
+        <label class="plein-l"><span>Signature : tape ton nom et prénom <span class="oblig">*</span></span><input type="text" name="Signature" required></label>
+        <div class="envoi"><button type="submit" class="btn plein">Envoyer mon inscription</button></div>
+      </form>
     </div>
   </div>
 </section>
@@ -353,5 +408,25 @@ footer .logo{display:block;margin-bottom:8px}
   © Miss Enghien · missenghien.be
 </footer>
 
+<script>
+{
+  const f=document.getElementById('form-inscription');
+  if(f){
+    const n=document.getElementById('naissance'),age=document.getElementById('age'),hors=document.getElementById('age-hors'),bloc=document.getElementById('bloc-parent');
+    const majeure=()=>{
+      if(!n.value){age.value='';hors.hidden=true;return true}
+      const d=new Date(n.value+'T00:00:00'),t=new Date();
+      let a=t.getFullYear()-d.getFullYear();
+      if(t.getMonth()<d.getMonth()||(t.getMonth()===d.getMonth()&&t.getDate()<d.getDate()))a--;
+      age.value=a+' ans';
+      hors.hidden=(a>=17&&a<=25);
+      return a>=18;
+    };
+    const maj=()=>{const m=majeure();bloc.hidden=m;bloc.querySelectorAll('[data-parent]').forEach(i=>{i.required=!m;i.disabled=m})};
+    n.addEventListener('change',maj);maj();
+    f.addEventListener('submit',()=>{const t=new Date();document.getElementById('date-inscription').value=t.toLocaleDateString('fr-BE')});
+  }
+}
+</script>
 </body>
 </html>
