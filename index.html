@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miss Enghien — Site officiel</title>
-<meta name="claude:search" content="Site vitrine d'une seule page du concours Miss Enghien. On y trouve le concours, le calendrier jusqu'à l'élection, les candidates, le comité, le jury et les sponsors. Style noir et rose poudré avec une typographie à empattements élégante.">
+<meta name="claude:search" content="Site vitrine d'une seule page du concours Miss Enghien. On y trouve le concours, le calendrier jusqu'à l'élection, les candidates, le comité, le jury et les sponsors. Style rose poudré, vieux rose, noir et or avec une typographie à empattements élégante.">
 
 <meta name="description" content="Miss Enghien : site officiel du concours, candidates, comité, jury et sponsors. Élection le 6 mars 2027.">
 <meta property="og:title" content="Miss Enghien — Site officiel">
@@ -168,7 +168,7 @@ footer .logo{display:block;margin-bottom:8px}
 @media (max-width:640px){.form{grid-template-columns:minmax(0,1fr)}}
 [hidden]{display:none!important}
 .tickets{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:8px}
-.ticket{flex:0 1 240px;text-align:center;padding:34px 22px;background:linear-gradient(150deg,#E9CF98,var(--or) 55%,#B88E45);color:var(--encre);border-radius:4px;position:relative;box-shadow:0 10px 24px rgba(181,120,107,.18)}
+.ticket{flex:0 1 220px;text-align:center;padding:34px 22px;background:linear-gradient(150deg,#E9CF98,var(--or) 55%,#B88E45);color:var(--encre);border-radius:4px;position:relative;box-shadow:0 10px 24px rgba(181,120,107,.18)}
 .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--noir);transform:translateY(-50%)}
 .ticket::before{left:-11px}.ticket::after{right:-11px}
 .ticket b{display:block;font-family:var(--serif);font-size:3rem;font-weight:500;line-height:1}
@@ -178,6 +178,8 @@ footer .logo{display:block;margin-bottom:8px}
 .engagement .coeur{font-size:2rem;color:var(--rose);display:block;margin-bottom:10px}
 header .wrap{max-width:1320px}
 @media (max-width:1180px){.menu{align-items:stretch;gap:0}.menu li{width:100%;text-align:center}.menu a.lien-page{display:block;margin:10px 24px 16px;border:1px solid var(--or);padding:14px}}
+.ticket.ticket-coeur{background:linear-gradient(150deg,#2a2220,var(--encre) 60%,#3a2e2a);color:#E9CF98}
+@media (max-width:640px){.tickets{gap:16px}.ticket{flex:0 1 calc(50% - 8px);padding:26px 12px}.ticket b{font-size:2.4rem}.ticket span{letter-spacing:2px;font-size:.66rem}}
 </style>
 </head>
 <body>
@@ -209,7 +211,7 @@ header .wrap{max-width:1320px}
     <div class="losange" aria-hidden="true"><i></i>
       <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1 L17 9 L9 17 L1 9 Z" fill="none" stroke="#C9A364" stroke-width="1.2"/></svg><i></i></div>
     <p class="devise">Élégance, confiance, rayonnement.</p>
-    <p class="intro">Le concours de beauté officiel de la ville d'Enghien.<br>Grande soirée d'élection le <strong>6 mars 2027</strong>.</p>
+    <p class="intro">L'élégance, la personnalité et l'engagement des jeunes femmes de la région d'Enghien.<br>Grande soirée d'élection le <strong>6 mars 2027</strong>.<br>Salle Les Acacias.</p>
     <div class="boutons">
       <a href="#candidates" class="btn plein">Découvrir les candidates</a>
       <a href="#inscriptions" class="btn vide">Je m'inscris</a>
@@ -229,7 +231,7 @@ header .wrap{max-width:1320px}
 
     <div class="carte" style="max-width:760px;margin:0 auto;text-align:center">
       <h3>Miss Enghien</h3>
-      <p>Le concours phare de la ville, pour les jeunes femmes qui ont envie de vivre une aventure unique
+      <p>L'élection phare de la région d'Enghien, pour les jeunes femmes qui ont envie de vivre une aventure unique
         et de devenir l'ambassadrice d'Enghien pendant un an.</p>
     </div>
 
@@ -253,12 +255,13 @@ header .wrap{max-width:1320px}
     <div class="entete">
       <span class="etiquette">Golden ticket · Miss Belgique</span>
       <h2>Un golden ticket pour Miss Hainaut.</h2>
-      <p>Les 3 premières de Miss Enghien reçoivent un golden ticket.<br>Il leur donne un accès direct aux présélections de Miss Hainaut, en route vers Miss Belgique.</p>
+      <p>Les 3 premières de Miss Enghien reçoivent un golden ticket.<br>Un quatrième est offert par Miss Belgique à sa candidate coup de cœur.<br>Ces golden tickets donnent un accès direct aux présélections de Miss Hainaut, en route vers Miss Belgique.</p>
     </div>
     <div class="tickets">
       <div class="ticket"><b>1<sup>re</sup></b><span>Golden ticket</span></div>
       <div class="ticket"><b>2<sup>e</sup></b><span>Golden ticket</span></div>
       <div class="ticket"><b>3<sup>e</sup></b><span>Golden ticket</span></div>
+      <div class="ticket ticket-coeur"><b>♡</b><span>Coup de cœur<br>de Miss Belgique</span></div>
     </div>
   </div>
 </section>
@@ -273,7 +276,7 @@ header .wrap{max-width:1320px}
     <div class="etapes">
       <div class="etape"><h3>Inscriptions</h3><p>Ouvertes toute l'année, via le formulaire en ligne.<br>Les candidates 2027 sont connues.</p></div>
       <div class="etape"><h3>Préparation</h3><p>Coaching, répétitions, défilés et shootings photo.<br>En cours.</p></div>
-      <div class="etape"><h3>Soirée d'élection</h3><p><strong>6 mars 2027</strong> · <span class="a-completer">[lieu]</span></p></div>
+      <div class="etape"><h3>Soirée d'élection</h3><p><strong>6 mars 2027</strong><br>Salle Les Acacias</p></div>
     </div>
   </div>
 </section>
