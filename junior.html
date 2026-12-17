@@ -112,6 +112,8 @@ section.bloc:nth-of-type(even){background:var(--noir2)}
 .personne .photo{aspect-ratio:1;border-radius:50%;border:1px solid var(--rose);background:var(--noir3);display:flex;align-items:center;justify-content:center;color:var(--rose);font-family:var(--serif);font-size:2.4rem;max-width:180px;margin:0 auto 18px}
 .personne strong{display:block;font-family:var(--serif);font-size:1.5rem;font-weight:500}
 .personne span{color:var(--rose);font-size:.75rem;letter-spacing:3px;text-transform:uppercase}
+.comite{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;max-width:620px;margin:0 auto}
+.personne img.photo{width:100%;height:auto;object-fit:cover;object-position:50% 25%}
 .equipe{margin-top:56px;text-align:center}
 .equipe ul{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .equipe li{border:1px solid var(--ligne);padding:8px 18px;color:var(--texte2);font-size:.9rem}
@@ -298,7 +300,13 @@ header .wrap{max-width:1320px}
       <h2>Un cadre sûr pour les jeunes filles et leurs parents.</h2>
       <p>Les candidates sont accompagnées à chaque étape par l'équipe Miss Enghien.<br>Les parents sont informés et impliqués tout au long de l'aventure.</p>
     </div>
-    <div class="equipe" style="margin-top:0">
+    <h3 class="sous-titre" style="margin-top:0">Le comité</h3>
+    <div class="comite">
+      <div class="personne"><img class="photo" src="elodie.jpg" alt="Elodie, présidente du comité" width="180" height="180"><strong>Elodie</strong><span>Présidente du comité</span></div>
+      <div class="personne"><img class="photo" src="clara-2.jpg" alt="Clara, vice-présidente du comité" width="180" height="180"><strong>Clara</strong><span>Vice-présidente du comité</span></div>
+    </div>
+    <div class="equipe">
+      <h3 class="sous-titre" style="margin:0 0 8px">L'équipe</h3>
       <ul>
         <li>Photographes</li><li>Vidéaste</li><li>Chorégraphe</li><li>Coiffeurs &amp; coiffeuses</li><li>Maquilleuses</li>
       </ul>
