@@ -155,12 +155,9 @@ section.bloc:nth-of-type(even){background:var(--noir2)}
 .reseau small{color:var(--rose);letter-spacing:1px}
 
 footer{padding:40px 0;text-align:center;border-top:1px solid var(--ligne);color:var(--texte2);font-size:.82rem;letter-spacing:1px}
-.pied-cadre{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px;text-align:left;padding-bottom:36px;margin-bottom:32px;border-bottom:1px solid var(--ligne)}
-@media(max-width:1000px){.pied-cadre{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.pied-cadre{grid-template-columns:1fr}}
-.pied-bloc h4{font-family:var(--serif);font-size:1.15rem;font-weight:500;color:var(--rose);margin:0 0 10px;letter-spacing:0}
-.pied-bloc p{font-size:.8rem;line-height:1.7;letter-spacing:0;color:var(--texte2);margin:0}
-.pied-bloc a{color:var(--or)}
+.pied-liens{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 34px;padding-bottom:30px;margin-bottom:30px;border-bottom:1px solid var(--ligne)}
+.pied-liens a{color:var(--texte2);font-size:.74rem;letter-spacing:2px;text-transform:uppercase}
+.pied-liens a:hover{color:var(--rose)}
 footer{padding-top:56px}
 footer .logo{display:block;margin-bottom:8px}
 .menu a.lien-page{color:var(--or);border:1px solid var(--or);padding:6px 12px;font-weight:500}
@@ -444,28 +441,13 @@ header .wrap{max-width:1320px}
 </section>
 
 <footer>
-  <div class="wrap pied-cadre">
-    <div class="pied-bloc">
-      <h4>RGPD et droit à l'image</h4>
-      <p>Les données du formulaire servent uniquement à traiter l'inscription.<br>Les parents peuvent demander à les consulter, les corriger ou les supprimer.<br>L'image d'une candidate mineure n'est publiée qu'avec l'accord de ses parents.</p>
-    </div>
-    <div class="pied-bloc">
-      <h4>Notre engagement</h4>
-      <p>Un cadre bienveillant pour les jeunes filles de 13 à 16 ans.<br>Aucun critère physique.<br>Les parents sont informés et impliqués tout au long de l'aventure.</p>
-    </div>
-    <div class="pied-bloc">
-      <h4>Cadre légal</h4>
-      <p>La participation nécessite l'autorisation d'un parent ou du tuteur légal.<br>Le droit à l'image est encadré par l'article XI.174 du Code de droit économique.<br>Les données personnelles sont protégées par le RGPD.</p>
-    </div>
-    <div class="pied-bloc">
-      <h4>Charte éthique</h4>
-      <p>Respect, justice, entraide, intégrité, bienveillance et responsabilité.<br>Ces valeurs guident le comité, l'équipe et les candidates.</p>
-    </div>
-    <div class="pied-bloc">
-      <h4>Contact et signalement</h4>
-      <p>Une question ou une inquiétude ?<br>Écrivez au comité : <a href="mailto:missenghien@gmail.com?subject=Miss%20Enghien%20Junior">missenghien@gmail.com</a><br>Jeunes en difficulté : <a href="tel:103">103 Écoute-Enfants</a>, gratuit, tous les jours de 10 h à minuit.<br>Urgence : <a href="tel:112">112</a></p>
-    </div>
-  </div>
+  <nav class="wrap pied-liens" aria-label="Informations légales">
+    <a href="junior-rgpd.html" target="_blank" rel="noopener">RGPD et droit à l'image</a>
+    <a href="junior-engagement.html" target="_blank" rel="noopener">Notre engagement</a>
+    <a href="junior-cadre-legal.html" target="_blank" rel="noopener">Cadre légal</a>
+    <a href="junior-charte.html" target="_blank" rel="noopener">Charte éthique</a>
+    <a href="junior-contact.html" target="_blank" rel="noopener">Contact et signalement</a>
+  </nav>
   <img class="pied-logo" src="logo-junior.jpg" alt="Miss Enghien Junior" width="110" height="91">
   © Miss Enghien · missenghien.be
 </footer>
