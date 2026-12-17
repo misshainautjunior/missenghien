@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="hGUGu37F4TaNhm6hHSeoVxoLTMnFu82GbrUiMFFO-yY" />
 <title>Miss Enghien — Site officiel</title>
+<link rel="canonical" href="https://www.missenghien.be/">
 <meta name="claude:search" content="Site vitrine d'une seule page du concours Miss Enghien. On y trouve le concours, le calendrier jusqu'à l'élection, les candidates, le comité, le jury et les sponsors. Style rose poudré, vieux rose, noir et or avec une typographie à empattements élégante.">
 
 <meta name="description" content="Miss Enghien : site officiel du concours, candidates, comité, jury et sponsors. Élection le 6 mars 2027.">
@@ -257,6 +258,55 @@ header .wrap{max-width:1320px}
 #pan-sponsors .logo-sponsor:hover{border-color:var(--or)}
 .logo-sponsor img{max-width:100%;max-height:80px;width:auto;height:auto;object-fit:contain}
 </style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.missenghien.be/#organisation",
+   "name": "Miss Enghien",
+   "url": "https://www.missenghien.be/",
+   "logo": "https://www.missenghien.be/logo.jpg",
+   "email": "missenghien@gmail.com",
+   "sameAs": [
+    "https://www.instagram.com/miss_enghien/",
+    "https://www.instagram.com/miss.enghien.junior/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.missenghien.be/#site",
+   "name": "Miss Enghien",
+   "url": "https://www.missenghien.be/",
+   "inLanguage": "fr-BE",
+   "publisher": {
+    "@id": "https://www.missenghien.be/#organisation"
+   }
+  },
+  {
+   "@type": "Event",
+   "name": "Élection Miss Enghien 2027",
+   "startDate": "2027-03-06",
+   "eventStatus": "https://schema.org/EventScheduled",
+   "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+   "location": {
+    "@type": "Place",
+    "name": "Salle Les Acacias",
+    "address": {
+     "@type": "PostalAddress",
+     "addressLocality": "Enghien",
+     "addressCountry": "BE"
+    }
+   },
+   "organizer": {
+    "@id": "https://www.missenghien.be/#organisation"
+   },
+   "url": "https://www.missenghien.be/"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 
