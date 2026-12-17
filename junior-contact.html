@@ -188,12 +188,16 @@ header .wrap{max-width:1320px}
 .valeurs .g3{grid-template-columns:repeat(3,1fr);max-width:960px;margin-left:auto;margin-right:auto}
 @media(max-width:800px){.valeurs .g3{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.valeurs .g3{grid-template-columns:1fr}}
-.legal{max-width:760px;margin:0 auto;padding:150px 24px 90px;text-align:center}
+.legal{max-width:820px;margin:0 auto;padding:150px 24px 90px;text-align:center}
 .legal h1{font-size:clamp(2.4rem,6vw,3.6rem);font-weight:300;font-style:italic;margin-bottom:24px}
-.legal .bientot{color:var(--texte2)}
-.retour{display:inline-block;margin-top:36px}
+.legal .chapo{color:var(--texte);font-size:1.05rem;max-width:680px;margin:0 auto 44px}
+.legal .rub{text-align:left;border-top:1px solid var(--ligne);padding:28px 0}
+.legal .rub h2{font-size:1.7rem;font-style:normal;font-weight:500;color:var(--rose);margin-bottom:10px}
+.legal .rub p{color:var(--texte2);margin:0}
+.legal .rub a{color:var(--or)}
+.legal .devise-fin{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,3.5vw,1.9rem);color:var(--texte);border-top:1px solid var(--or);border-bottom:1px solid var(--or);padding:26px 0;margin-top:20px}
+.retour{display:inline-block;margin-top:40px}
 </style>
-<meta name="robots" content="noindex">
 </head>
 <body>
 
@@ -204,9 +208,22 @@ header .wrap{max-width:1320px}
 </header>
 
 <main class="legal">
-  <span class="etiquette">Miss Enghien Junior</span>
+  <span class="etiquette">Miss Enghien Junior · Miss Hainaut Junior</span>
   <h1>Contact et signalement</h1>
-  <p class="bientot">Contenu bientôt disponible.</p>
+  <p class="chapo">Toute candidate ou tout parent peut signaler une situation préoccupante, un comportement inapproprié, du harcèlement ou un manquement aux engagements de l’organisation.</p>
+  <section class="rub">
+    <h2>Comment nous contacter ?</h2>
+    <p>Adresse électronique : <a href="mailto:missenghien@gmail.com?subject=Signalement%20Miss%20Enghien%20Junior">missenghien@gmail.com</a></p>
+  </section>
+  <section class="rub">
+    <h2>Traitement des signalements</h2>
+    <p>Les signalements sont traités avec sérieux, discrétion et bienveillance.<br>Les informations sont limitées aux personnes qui doivent intervenir pour protéger la candidate et traiter la situation.<br>Lorsque nécessaire, les services compétents sont contactés.</p>
+  </section>
+  <section class="rub">
+    <h2>En cas de danger immédiat</h2>
+    <p>Contactez les services d’urgence au <a href="tel:112">112</a>.<br>Les jeunes peuvent également contacter le service Écoute-Enfants au <a href="tel:103">103</a>.</p>
+  </section>
+  <p class="devise-fin">La sécurité et le bien-être des candidates priment sur le déroulement du concours.</p>
   <a class="btn vide retour" href="junior.html">Retour au site Junior</a>
 </main>
 
