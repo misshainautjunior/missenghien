@@ -213,6 +213,12 @@ header .wrap{max-width:1320px}
 .sortie .visuel+h3{padding-top:20px}
 .sortie p{padding:6px 22px 22px;margin:0;color:var(--texte2)}
 .sortie img.visuel{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 20%;display:block}
+.sous-cat{list-style:none;margin:0;padding:0 22px 22px}
+.sous-cat li{border-left:2px solid var(--rose);padding:4px 0 4px 14px}
+.sous-cat a{display:block;text-decoration:none;color:var(--texte2)}
+.sous-cat strong{display:block;color:var(--rose);font-size:.95rem;font-weight:600}
+.sous-cat span{display:block;font-size:.85rem}
+.sous-cat a:hover strong{text-decoration:underline}
 .sortie p a{color:var(--rose);font-size:.85rem}
 .galerie{margin-top:10px}
 .filtres{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 26px}
@@ -402,8 +408,7 @@ header .wrap{max-width:1320px}
       <div class="sorties">
         <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><time>Automne 2026</time><h3>Shooting au château</h3><p>Premier shooting officiel des candidates, au château et dans le parc d'Enghien.</p></article>
         <article class="sortie"><div class="visuel" aria-hidden="true">◇</div><span class="avenir">À venir</span><time>3 janvier 2027</time><h3>Shooting robes de soirée</h3><p>Au château d'Enghien, en robes de soirée Velour-Be.</p></article>
-        <article class="sortie"><img class="visuel photo-carte" src="shooting-bikesday-4.jpg" alt="Shooting avec notre partenaire Bikes Day" width="900" height="1350" loading="lazy"><h3>Shootings avec nos partenaires</h3><p>Plusieurs shootings avec différents partenaires, tout au long de l'année.<br><a href="#galerie-partenaires">Voir la galerie →</a></p></article>
-        <article class="sortie"><img class="visuel photo-carte" src="shooting-bikesday-2.jpg" alt="Shooting Bikes Day" width="900" height="1350" loading="lazy"><h3>Shooting Bikes Day</h3><p>Avec notre partenaire Bikes Day et nos gagnantes Miss Enghien 2026.<br><a href="#galerie-partenaires">Voir la galerie →</a></p></article>
+        <article class="sortie"><img class="visuel photo-carte" src="shooting-bikesday-4.jpg" alt="Shooting avec notre partenaire Bikes Day" width="900" height="1350" loading="lazy"><h3>Shootings avec nos partenaires</h3><p>Plusieurs shootings avec différents partenaires, tout au long de l'année.</p><ul class="sous-cat"><li><a href="#galerie-partenaires"><strong>Shooting Bikes Day</strong><span>Avec notre partenaire Bikes Day et nos gagnantes Miss Enghien 2026.</span></a></li></ul></article>
         <article class="sortie"><img class="visuel photo-carte" src="shooting-sandy-sasha-1.jpg" alt="Sasha, candidate Miss Enghien 2027, lors du shooting chez Sandy" width="900" height="1350" loading="lazy"><h3>Shooting chez Sandy</h3><p>Chez Sandy, l'une de nos photographes officielles.<br><a href="#galerie-sandy">Voir la galerie →</a></p></article>
       </div>
       <div class="galerie" id="galerie-sandy">
