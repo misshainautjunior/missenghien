@@ -127,6 +127,14 @@ section.bloc:nth-of-type(even){background:var(--noir2)}
 .note{margin-top:22px;padding:16px 20px;border-left:2px solid var(--rose);background:rgba(236,132,160,.06);color:var(--texte)}
 .centre{text-align:center;margin-top:36px}
 
+/* Presse */
+.presse{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;max-width:1100px;margin:0 auto}
+.article{flex:0 1 360px;display:flex;flex-direction:column;gap:10px;background:var(--noir3);border:1px solid var(--ligne);padding:28px 26px;color:var(--texte);transition:.25s}
+.article:hover{border-color:var(--rose);box-shadow:0 10px 24px rgba(236,132,160,.15);color:var(--texte)}
+.article .media{font-size:.72rem;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:600}
+.article h3{font-size:1.5rem;line-height:1.2}
+.article .lire{margin-top:auto;font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--or);font-weight:500}
+
 /* Sponsors */
 .logos{max-width:860px;margin:0 auto}
 .logos .logo-sponsor{background:#fff;border-color:var(--or);transition:box-shadow .2s}
@@ -196,6 +204,7 @@ header .wrap{max-width:1320px}
       <li><a href="#encadrement">Encadrement</a></li>
       <li><a href="#engagement">Solidarité</a></li>
       <li><a href="#sponsors">Sponsors</a></li>
+      <li><a href="#presse">Presse</a></li>
       <li><a href="#inscriptions">Inscription</a></li>
       <li><a href="index.html" class="lien-page">Miss Enghien</a></li>
     </ul>
@@ -349,6 +358,23 @@ header .wrap{max-width:1320px}
       <h3 style="margin-bottom:20px">Envie de soutenir Miss Enghien Junior ?</h3>
       <a href="mailto:missenghien@gmail.com?subject=Devenir%20sponsor%20Miss%20Enghien%20Junior" class="btn plein">Devenir sponsor</a>
       <p style="margin-top:16px;color:var(--texte2)"><a href="mailto:missenghien@gmail.com">missenghien@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- PRESSE -->
+<section class="bloc" id="presse">
+  <div class="wrap">
+    <div class="entete">
+      <span class="etiquette">Presse</span>
+      <h2>Ils parlent de nous.</h2>
+    </div>
+    <div class="presse">
+      <a class="article" href="https://www.notele.be/si103-media167364-miss-enghien-2027-une-categorie-junior-lancee-en-parallele-du-concours.html" target="_blank" rel="noopener">
+        <span class="media">Notélé</span>
+        <h3>Miss Enghien 2027 : une catégorie Junior lancée en parallèle du concours</h3>
+        <span class="lire">Lire l'article →</span>
+      </a>
     </div>
   </div>
 </section>
