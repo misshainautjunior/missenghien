@@ -128,6 +128,10 @@ section.bloc:nth-of-type(even){background:var(--noir2)}
 .centre{text-align:center;margin-top:36px}
 
 /* Sponsors */
+.logos{max-width:860px;margin:0 auto}
+.logos .logo-sponsor{background:#fff;border-color:var(--or);transition:box-shadow .2s}
+.logos .logo-sponsor:hover{box-shadow:0 0 0 2px var(--rose)}
+.logo-sponsor img{max-height:90px;width:auto;max-width:100%;object-fit:contain}
 .logos{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .logo-sponsor{height:130px;border:1px solid var(--ligne);background:var(--noir3);display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--texte2);font-family:var(--serif);font-size:1.3rem}
 
@@ -335,8 +339,13 @@ header .wrap{max-width:1320px}
     <div class="entete">
       <span class="etiquette">Nos sponsors</span>
       <h2>Ils soutiennent les Juniors.</h2>
-      <p>Nos sponsors seront bientôt révélés.</p>
     </div>
+    <div class="logos">
+      <a class="logo-sponsor" href="https://www.dherte.be/" target="_blank" rel="noopener"><img src="sponsor-dherte.png" alt="Entreprises générales Dherte" width="500" height="154" loading="lazy"></a>
+      <a class="logo-sponsor" href="https://www.dosscheconseils.be/" target="_blank" rel="noopener"><img src="sponsor-dossche.png" alt="Dossche Conseils" width="500" height="196" loading="lazy"></a>
+      <a class="logo-sponsor" href="https://www.drukkerijarijs.com/" target="_blank" rel="noopener"><img src="sponsor-arijs.png" alt="Drukkerij Arijs" width="500" height="167" loading="lazy"></a>
+    </div>
+    <p class="centre" style="color:var(--texte2)">D'autres sponsors seront bientôt révélés.</p>
     <div class="centre">
       <h3 style="margin-bottom:20px">Envie de soutenir Miss Enghien Junior ?</h3>
       <a href="mailto:missenghien@gmail.com?subject=Devenir%20sponsor%20Miss%20Enghien%20Junior" class="btn plein">Devenir sponsor</a>
