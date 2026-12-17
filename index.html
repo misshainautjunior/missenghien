@@ -232,6 +232,8 @@ header .wrap{max-width:1320px}
 .equipe-membres{display:flex;flex-wrap:wrap;justify-content:center;gap:40px;margin:26px auto 32px}
 .equipe-membres .personne{flex:0 1 240px}
 .photo-candidate{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--ligne);margin-bottom:14px}
+.jury-membres{gap:24px}
+.role-jury{display:block;margin-top:6px;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose)}
 </style>
 </head>
 <body>
@@ -508,8 +510,9 @@ header .wrap{max-width:1320px}
     </div>
     <div role="tabpanel" id="pan-jury26" aria-labelledby="tab-jury26" hidden>
       <p class="intro-sorties" style="text-align:center">Le jury de la première édition, le 2 mai 2026.</p>
-      <div class="grille g3" id="jury-2026">
-        <div class="mystere">?</div><div class="mystere">?</div><div class="mystere">?</div>
+      <div class="candidates jury-membres" id="jury-2026">
+        <div class="candidate"><img class="photo-candidate" src="jury-olga.jpg" alt="Olga, Miss Belgique 2026, membre du jury" width="600" height="800" loading="lazy"><strong>Olga</strong><span class="role-jury">Miss Belgique 2026</span></div>
+        <div class="candidate"><img class="photo-candidate" src="jury-ethan.jpg" alt="Ethan Hazard, membre du jury" width="600" height="800" loading="lazy"><strong>Ethan Hazard</strong><span class="role-jury">Membre du jury</span></div>
       </div>
     </div>
   </div>
