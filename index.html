@@ -234,6 +234,8 @@ header .wrap{max-width:1320px}
 .photo-candidate{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--ligne);margin-bottom:14px}
 .jury-membres{gap:24px}
 .role-jury{display:block;margin-top:6px;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose)}
+#cadeaux{max-width:720px;margin:0 auto 56px}
+#pan-sponsors .logos{margin-bottom:56px}
 </style>
 </head>
 <body>
@@ -542,10 +544,22 @@ header .wrap{max-width:1320px}
       <span class="etiquette">Nos sponsors</span>
       <h2>Ils nous soutiennent.</h2>
     </div>
+    <div class="onglets" role="tablist" aria-label="Sponsors">
+      <button role="tab" id="tab-sponsors" aria-controls="pan-sponsors" aria-selected="true">Nos sponsors</button>
+      <button role="tab" id="tab-cadeaux" aria-controls="pan-cadeaux" aria-selected="false" tabindex="-1">Les cadeaux</button>
+    </div>
+    <div role="tabpanel" id="pan-sponsors" aria-labelledby="tab-sponsors">
     <div class="logos">
       <div class="logo-sponsor"><span class="a-completer">[Logo sponsor 1]</span></div>
       <div class="logo-sponsor"><span class="a-completer">[Logo sponsor 2]</span></div>
       <div class="logo-sponsor"><span class="a-completer">[Logo sponsor 3]</span></div>
+    </div>
+    </div>
+    <div role="tabpanel" id="pan-cadeaux" aria-labelledby="tab-cadeaux" hidden>
+      <p class="intro-sorties" style="text-align:center">Grâce à nos sponsors, de nombreux cadeaux attendent nos lauréates.<br>Les cadeaux seront dévoilés prochainement.</p>
+      <div class="grille g3" id="cadeaux">
+        <div class="mystere">?</div><div class="mystere">?</div><div class="mystere">?</div>
+      </div>
     </div>
     <div class="centre">
       <h3 style="margin-bottom:20px">Envie de faire partie de l'aventure ?</h3>
