@@ -236,6 +236,10 @@ header .wrap{max-width:1320px}
 .role-jury{display:block;margin-top:6px;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose)}
 #cadeaux{max-width:720px;margin:0 auto 56px}
 #pan-sponsors .logos{margin-bottom:56px}
+#pan-sponsors .logos{display:flex;flex-wrap:wrap;justify-content:center}
+#pan-sponsors .logo-sponsor{flex:0 1 280px;transition:border-color .2s}
+#pan-sponsors .logo-sponsor:hover{border-color:var(--or)}
+.logo-sponsor img{max-width:100%;max-height:80px;width:auto;height:auto;object-fit:contain}
 </style>
 </head>
 <body>
@@ -550,9 +554,8 @@ header .wrap{max-width:1320px}
     </div>
     <div role="tabpanel" id="pan-sponsors" aria-labelledby="tab-sponsors">
     <div class="logos">
-      <div class="logo-sponsor"><span class="a-completer">[Logo sponsor 1]</span></div>
-      <div class="logo-sponsor"><span class="a-completer">[Logo sponsor 2]</span></div>
-      <div class="logo-sponsor"><span class="a-completer">[Logo sponsor 3]</span></div>
+      <a class="logo-sponsor" href="https://www.drukkerijarijs.com/" target="_blank" rel="noopener"><img src="sponsor-arijs.png" alt="Drukkerij Arijs" width="500" height="167" loading="lazy"></a>
+      <a class="logo-sponsor" href="https://www.dosscheconseils.be/" target="_blank" rel="noopener"><img src="sponsor-dossche.png" alt="Dossche Conseils" width="500" height="196" loading="lazy"></a>
     </div>
     </div>
     <div role="tabpanel" id="pan-cadeaux" aria-labelledby="tab-cadeaux" hidden>
