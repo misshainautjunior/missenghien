@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Miss Enghien Junior — Site officiel</title>
-<meta name="claude:search" content="Page à part du site Miss Enghien consacrée au concours Miss Enghien Junior : présentation, calendrier, candidates, encadrement, sponsors et inscriptions. Même style rose poudré, vieux rose, noir et or que le site principal.">
+<meta name="claude:search" content="Page à part du site Miss Enghien consacrée au concours Miss Enghien Junior : présentation, calendrier, candidates, encadrement, sponsors et inscriptions. Style propre au logo Junior : fond noir, rose, blanc et or.">
 
 <meta name="description" content="Miss Enghien Junior : site officiel du concours junior d'Enghien. Présentation, calendrier, candidates et sponsors.">
 <meta property="og:title" content="Miss Enghien Junior — Site officiel">
@@ -16,15 +16,16 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap">
 <style>
 :root{
-  /* Palette du logo : fond rose poudré, M vieux rose, E noir, couronne dorée */
-  --noir:#FFE6DD; --noir2:#FFF3F0; --noir3:#FFFFFF;
-  --rose:#B5786B; --rose-clair:#8E5A4F; --rose-fonce:#D99F91; --or:#C9A364;
-  --encre:#0A0A0A;
-  --texte:#1C1514; --texte2:#5C4B47; --ligne:rgba(181,120,107,.32);
+  /* Palette du logo Junior : fond noir, M rose, E blanc, J et couronne dorés */
+  --noir:#000000; --noir2:#0E0B0C; --noir3:#161214;
+  --rose:#EC84A0; --rose-clair:#F5AEC2; --rose-fonce:#C9627F; --or:#C79953;
+  --encre:#000000;
+  --texte:#F7F1EC; --texte2:#C8BCC0; --ligne:rgba(199,153,83,.32);
   --serif:'Cormorant Garamond', Georgia, serif;
   --sans:'Montserrat', system-ui, sans-serif;
 }
 *{box-sizing:border-box}
+html{color-scheme:dark}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--noir);color:var(--texte);font-family:var(--sans);font-weight:300;line-height:1.7;font-size:16px}
 img{max-width:100%;display:block}
@@ -38,7 +39,7 @@ p{margin:0 0 1em}
 .a-completer{background:rgba(201,163,100,.16);border:1px dashed var(--or);color:var(--rose-clair);padding:0 .35em;border-radius:3px;font-style:normal}
 
 /* En-tête */
-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,230,221,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(0,0,0,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--ligne)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{font-family:var(--serif);font-size:1.6rem;color:var(--texte);letter-spacing:2px}
 .logo span{color:var(--rose)}
@@ -50,34 +51,34 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,230,22
   .burger{display:block}
   .menu{position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--noir);border-bottom:1px solid var(--ligne);display:none}
   .menu.ouvert{display:flex}
-  .menu a{display:block;padding:16px 24px;border-top:1px solid rgba(181,120,107,.15)}
+  .menu a{display:block;padding:16px 24px;border-top:1px solid rgba(236,132,160,.15)}
 }
 
 /* Héros */
 .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;
-  background:var(--noir)}
+  background:radial-gradient(ellipse at 50% 38%,rgba(236,132,160,.13),transparent 62%),var(--noir)}
 .cadre{border:1px solid var(--or);padding:clamp(48px,8vw,96px) clamp(24px,6vw,80px);max-width:860px;width:100%}
 .surtitre{font-size:.8rem;letter-spacing:8px;text-transform:uppercase;color:var(--rose);font-weight:400;margin-bottom:36px}
 .miss{font-size:clamp(1.2rem,3vw,1.8rem);letter-spacing:clamp(12px,3vw,26px);padding-left:clamp(12px,3vw,26px);font-weight:300}
 .hero h1{font-size:clamp(3.6rem,13vw,8.5rem);color:var(--rose);letter-spacing:4px;margin:4px 0 28px}
 .losange{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto 28px}
 .losange i{display:block;width:clamp(60px,14vw,120px);height:1px;background:var(--or)}
-.logo-hero{width:clamp(200px,42vw,300px);height:auto;margin:0 auto 24px}
-.logo img{height:52px;width:52px}
+.logo-hero{width:clamp(260px,60vw,440px);height:auto;margin:0 auto 22px;mix-blend-mode:lighten}
+.logo img{height:52px;width:auto;mix-blend-mode:lighten}
 .logo{display:flex;align-items:center;gap:12px;flex:none}
 .cacher{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pied-logo{width:110px;margin:0 auto 12px}
+.pied-logo{width:150px;height:auto;margin:0 auto 12px;mix-blend-mode:lighten}
 .devise{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:300;margin-bottom:24px}
 .hero p.intro{color:var(--texte2);max-width:560px;margin:0 auto 36px}
 .boutons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-block;padding:14px 30px;font-size:.76rem;letter-spacing:3px;text-transform:uppercase;font-weight:500;border:1px solid var(--rose);transition:.25s}
-.btn.plein{background:var(--encre);color:#fff;border-color:var(--encre)}
-.btn.plein:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn.plein{background:var(--rose);color:#000;border-color:var(--rose)}
+.btn.plein:hover{background:var(--or);border-color:var(--or);color:#000}
 .btn.vide{color:var(--rose)}
-.btn.vide:hover{background:rgba(181,120,107,.1)}
+.btn.vide:hover{background:rgba(236,132,160,.1)}
 
 /* Sections */
-section.bloc{padding:110px 0;border-top:1px solid rgba(181,120,107,.15)}
+section.bloc{padding:110px 0;border-top:1px solid rgba(236,132,160,.15)}
 section.bloc:nth-of-type(even){background:var(--noir2)}
 .etiquette{font-size:.72rem;letter-spacing:6px;text-transform:uppercase;color:var(--rose);font-weight:500;margin-bottom:14px;display:block}
 .entete{text-align:center;max-width:720px;margin:0 auto 56px}
@@ -106,7 +107,7 @@ section.bloc:nth-of-type(even){background:var(--noir2)}
 .etape p{color:var(--texte2);margin:0}
 
 /* Personnes */
-.mystere{aspect-ratio:3/4;border:1px solid var(--ligne);background:linear-gradient(160deg,#fff,var(--noir));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:5rem;color:var(--rose);opacity:.85}
+.mystere{aspect-ratio:3/4;border:1px solid var(--ligne);background:linear-gradient(160deg,#221a1e,var(--noir));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:5rem;color:var(--rose);opacity:.85}
 .personne{text-align:center}
 .personne .photo{aspect-ratio:1;border-radius:50%;border:1px solid var(--rose);background:var(--noir3);display:flex;align-items:center;justify-content:center;color:var(--rose);font-family:var(--serif);font-size:2.4rem;max-width:180px;margin:0 auto 18px}
 .personne strong{display:block;font-family:var(--serif);font-size:1.5rem;font-weight:500}
@@ -121,7 +122,7 @@ section.bloc:nth-of-type(even){background:var(--noir2)}
 .liste li{break-inside:avoid;padding:8px 0 8px 28px;position:relative;color:var(--texte2)}
 .liste li::before{content:"◇";position:absolute;left:0;color:var(--rose)}
 @media (max-width:640px){.liste{columns:1}}
-.note{margin-top:22px;padding:16px 20px;border-left:2px solid var(--rose);background:rgba(181,120,107,.06);color:var(--texte)}
+.note{margin-top:22px;padding:16px 20px;border-left:2px solid var(--rose);background:rgba(236,132,160,.06);color:var(--texte)}
 .centre{text-align:center;margin-top:36px}
 
 /* Sponsors */
@@ -135,33 +136,33 @@ section.bloc:nth-of-type(even){background:var(--noir2)}
 /* Réseaux */
 .reseaux{display:flex;justify-content:center;flex-wrap:wrap;gap:16px}
 .reseau{border:1px solid var(--rose);padding:22px 34px;min-width:220px;text-align:center;transition:.25s}
-.reseau:hover{background:rgba(181,120,107,.08)}
+.reseau:hover{background:rgba(236,132,160,.08)}
 .reseau b{display:block;font-family:var(--serif);font-size:1.5rem;font-weight:500;color:var(--texte)}
 .reseau small{color:var(--rose);letter-spacing:1px}
 
 footer{padding:40px 0;text-align:center;border-top:1px solid var(--ligne);color:var(--texte2);font-size:.82rem;letter-spacing:1px}
 footer .logo{display:block;margin-bottom:8px}
-.menu a.lien-page{color:var(--encre);border:1px solid var(--or);padding:6px 12px;font-weight:500}
-.menu a.lien-page:hover{background:var(--encre);color:#fff}
+.menu a.lien-page{color:var(--or);border:1px solid var(--or);padding:6px 12px;font-weight:500}
+.menu a.lien-page:hover{background:var(--or);color:#000}
 @media (max-width:1100px){.menu a.lien-page{border:0;border-top:1px solid var(--or)}}
 .badge-junior{display:inline-block;margin:-8px auto 24px;padding:6px 18px;border:1px solid var(--or);color:var(--encre);font-size:.8rem;letter-spacing:6px;text-transform:uppercase;font-weight:500}
 .form{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
 .form .plein-l{grid-column:1/-1}
 .form h4{grid-column:1/-1;margin:14px 0 0;font-family:var(--serif);font-size:1.4rem;font-weight:500;color:var(--rose);border-bottom:1px solid var(--ligne);padding-bottom:6px}
 .form label{display:flex;flex-direction:column;gap:6px;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--texte2);font-weight:500}
-.form input,.form textarea,.form select{font:inherit;font-size:16px;text-transform:none;letter-spacing:0;color:var(--texte);background:#fff;border:1px solid var(--ligne);padding:12px 14px;border-radius:2px;min-height:46px}
+.form input,.form textarea,.form select{font:inherit;font-size:16px;text-transform:none;letter-spacing:0;color:var(--texte);background:#110d0f;border:1px solid var(--ligne);padding:12px 14px;border-radius:2px;min-height:46px}
 .form textarea{min-height:120px;resize:vertical}
 .form input:focus,.form textarea:focus{outline:2px solid var(--or);outline-offset:1px;border-color:var(--or)}
 .form input[type=file]{padding:10px;background:var(--noir2)}
 .form .case{flex-direction:row;align-items:flex-start;gap:12px;text-transform:none;letter-spacing:0;font-size:.92rem;font-weight:400;line-height:1.5}
-.form .case input{min-height:0;width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--encre)}
+.form .case input{min-height:0;width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--rose)}
 .form .aide{grid-column:1/-1;margin:-8px 0 0;font-size:.85rem;color:var(--texte2)}
 .form .envoi{grid-column:1/-1;text-align:center;margin-top:10px}
 .form button{cursor:pointer;font-family:var(--sans)}
 .oblig{color:var(--rose)}
 @media (max-width:640px){.form{grid-template-columns:minmax(0,1fr)}}
 .tickets{display:flex;flex-wrap:wrap;justify-content:center;gap:22px;margin-top:8px}
-.ticket{flex:0 1 240px;text-align:center;padding:34px 22px;background:linear-gradient(150deg,#E9CF98,var(--or) 55%,#B88E45);color:var(--encre);border-radius:4px;position:relative;box-shadow:0 10px 24px rgba(181,120,107,.18)}
+.ticket{flex:0 1 240px;text-align:center;padding:34px 22px;background:linear-gradient(150deg,#E9CF98,var(--or) 55%,#B88E45);color:var(--encre);border-radius:4px;position:relative;box-shadow:0 10px 24px rgba(236,132,160,.18)}
 .ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;border-radius:50%;background:var(--noir);transform:translateY(-50%)}
 .ticket::before{left:-11px}.ticket::after{right:-11px}
 .ticket b{display:block;font-family:var(--serif);font-size:3rem;font-weight:500;line-height:1}
@@ -181,7 +182,7 @@ header .wrap{max-width:1320px}
 
 <header>
   <div class="wrap nav">
-    <a href="index.html" class="logo"><img src="logo.jpg" alt="Miss Enghien" width="52" height="52"></a>
+    <a href="#accueil" class="logo"><img src="logo-junior-mark.jpg" alt="Miss Enghien Junior" width="65" height="52"></a>
     <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false" onclick="var m=document.getElementById('menu');var o=m.classList.toggle('ouvert');this.setAttribute('aria-expanded',o)">☰</button>
     <ul class="menu" id="menu" onclick="if(event.target.tagName==='A'){this.classList.remove('ouvert')}">
       <li><a href="#concours">Le concours</a></li>
@@ -200,11 +201,10 @@ header .wrap{max-width:1320px}
 <section class="hero" id="accueil">
   <div class="cadre">
     <div class="surtitre">Site officiel</div>
-    <img class="logo-hero" src="logo.jpg" alt="Logo Miss Enghien" width="300" height="300">
-    <div class="badge-junior">Junior</div>
+    <img class="logo-hero" src="logo-junior.jpg" alt="Logo Miss Enghien Junior" width="400" height="332">
     <h1 class="cacher">Miss Enghien Junior</h1>
     <div class="losange" aria-hidden="true"><i></i>
-      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1 L17 9 L9 17 L1 9 Z" fill="none" stroke="#C9A364" stroke-width="1.2"/></svg><i></i></div>
+      <svg width="18" height="18" viewBox="0 0 18 18"><path d="M9 1 L17 9 L9 17 L1 9 Z" fill="none" stroke="#C79953" stroke-width="1.2"/></svg><i></i></div>
     <p class="devise">Grandir, oser, briller.</p>
     <p class="intro">Une aventure pour prendre confiance en soi, de 13 à 16 ans.<br>Date de l'élection annoncée prochainement.</p>
     <div class="boutons">
@@ -400,7 +400,7 @@ header .wrap{max-width:1320px}
 </section>
 
 <footer>
-  <img class="pied-logo" src="logo.jpg" alt="Miss Enghien" width="110" height="110">
+  <img class="pied-logo" src="logo-junior.jpg" alt="Miss Enghien Junior" width="110" height="91">
   © Miss Enghien · missenghien.be
 </footer>
 
