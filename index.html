@@ -111,7 +111,8 @@ section.bloc:nth-of-type(even){background:var(--noir2)}
 .etape p{color:var(--texte2);margin:0}
 
 /* Personnes */
-.cadeaux{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1040px!important;margin:0 auto}
+.cadeaux{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;max-width:1180px!important;margin:0 auto}
+@media(max-width:1000px){.cadeaux{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:820px){.cadeaux{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){.cadeaux{grid-template-columns:1fr}}
 .cadeau-logo{display:flex;align-items:center;justify-content:center;height:96px;margin:0 auto 16px}
@@ -698,6 +699,7 @@ header .wrap{max-width:1320px}
         <div class="carte cadeau"><a class="cadeau-logo" href="https://www.instagram.com/sgphotographieoff/" target="_blank" rel="noopener"><img src="cadeau-sgphotographie.png" alt="SG Photographie, Sandy Goflette" width="300" height="300" loading="lazy"></a><h3>Une séance photo</h3><p>Offerte par <a href="https://www.instagram.com/sgphotographieoff/" target="_blank" rel="noopener">SG Photographie</a>.</p></div>
         <div class="carte cadeau"><a class="cadeau-logo" href="https://www.instagram.com/miss_enghien/" target="_blank" rel="noopener"><img src="logo.jpg" alt="Miss Enghien sur Instagram" width="300" height="300" loading="lazy"></a><h3>Un sac Miss Enghien</h3></div>
         <div class="carte cadeau"><a class="cadeau-logo" href="https://salonkee.be/salon/la-bulle-doree" target="_blank" rel="noopener"><img src="sponsor-labulledoree.jpg" alt="La Bulle Dorée" loading="lazy"></a><h3>Un soin reiki</h3><p>Offert par La Bulle Dorée.</p></div>
+        <div class="carte cadeau"><div class="cadeau-logo"><img src="cadeau-clarianno.png" alt="Boutique Clarianno" width="300" height="300" loading="lazy"></div><h3>Une tenue complète</h3><p>Offerte par la boutique Clarianno.</p></div>
       </div>
       <p class="intro-sorties" style="text-align:center;margin-top:28px">Les cadeaux des lauréates seront dévoilés prochainement.</p>
     </div>
