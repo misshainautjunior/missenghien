@@ -179,6 +179,16 @@ footer .logo{display:block;margin-bottom:8px}
 .resa-ligne{display:grid;grid-template-columns:1fr 170px;gap:18px;align-items:end;border-bottom:1px dashed var(--ligne);padding-bottom:16px}
 .resa-ligne strong{color:var(--texte);font-weight:600}
 .resa-ligne p{margin:4px 0 0;font-size:.9rem;color:var(--texte2)}
+.resa-menus{border:1px solid var(--ligne);padding:20px;background:var(--noir2)}
+.resa-menus-titre{margin:0 0 12px;font-family:var(--serif);font-size:1.3rem;color:var(--rose)}
+.resa-menus-grille{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.resa-menu-carte{background:#fff;border:1px solid var(--ligne);padding:16px;display:flex;flex-direction:column;gap:8px}
+.resa-menu-carte strong{color:var(--texte);font-weight:600}
+.resa-menu-carte p{margin:0;font-size:.88rem;color:var(--texte2);line-height:1.5}
+.resa-menu-carte em{font-style:normal;font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--rose)}
+.resa-menu-carte label{margin-top:auto}
+.resa-servi{margin:12px 0 0;font-size:.85rem;color:var(--texte2);text-align:center}
+@media(max-width:560px){.resa-menus-grille{grid-template-columns:1fr}}
 .resa-total{text-align:right;font-size:1.1rem;margin:0}
 .resa-total strong{font-family:var(--serif);font-size:1.6rem;color:var(--rose);font-weight:500}
 .resa-texte{margin:0;color:var(--texte2);font-size:.95rem}
@@ -821,7 +831,27 @@ header .wrap{max-width:1320px}
           <div><strong>Place VIP avec repas : 80 € par personne</strong><p>Menu 3 services et entrée au spectacle.<br>Boissons non comprises.</p></div>
           <label><span>Nombre de places</span><input type="number" name="Places VIP avec repas" min="0" max="50" value="0" data-prix="80" class="resa-nb" id="resa-repas"></label>
         </div>
-        <label class="plein-l" id="resa-menu" hidden><span>Choix du menu pour chaque personne : entrée, plat, dessert</span><textarea name="Choix du menu" placeholder="Personne 1 : entrée…, plat…, dessert…"></textarea></label>
+        <div class="plein-l resa-menus" id="resa-menu" hidden>
+          <p class="resa-menus-titre">Choix des menus</p>
+          <div class="resa-menus-grille">
+            <div class="resa-menu-carte">
+              <strong>Menu viande</strong>
+              <p><em>Entrée</em><br>Saumon fumé et mousse citronnée, accompagné de jeunes pousses.</p>
+              <p><em>Plat</em><br>Suprême de volaille, sauce crémeuse aux champignons, gratin dauphinois et légumes grillés.</p>
+              <p><em>Dessert</em><br>Trio de mignardises aux saveurs chocolatées, fruitées et gourmandes.</p>
+              <label><span>Nombre de menus viande</span><input type="number" name="Menus viande" min="0" max="50" value="0" class="resa-choix"></label>
+            </div>
+            <div class="resa-menu-carte">
+              <strong>Menu poisson</strong>
+              <p><em>Entrée</em><br>Saumon fumé, crème citronnée et jeunes pousses.</p>
+              <p><em>Plat</em><br>Dos de cabillaud rôti, sauce citronnée, gratin dauphinois et légumes grillés.</p>
+              <p><em>Dessert</em><br>Trio de mignardises aux saveurs chocolatées, fruitées et gourmandes.</p>
+              <label><span>Nombre de menus poisson</span><input type="number" name="Menus poisson" min="0" max="50" value="0" class="resa-choix"></label>
+            </div>
+          </div>
+          <p class="resa-servi">Servi par Aux Allées des Saveurs.</p>
+          <p class="aide" id="resa-menu-erreur" hidden style="color:#b3261e;margin:6px 0 0">Le nombre de menus viande et poisson doit être égal au nombre de places VIP avec repas.</p>
+        </div>
         <div class="plein-l resa-ligne">
           <div><strong>Place VIP sans repas : 50 € par personne</strong></div>
           <label><span>Nombre de places</span><input type="number" name="Places VIP sans repas" min="0" max="50" value="0" data-prix="50" class="resa-nb"></label>
@@ -969,7 +999,8 @@ header .wrap{max-width:1320px}
 var nb=f.querySelectorAll('.resa-nb'),tot=document.getElementById('resa-total'),champ=document.getElementById('resa-total-champ'),menu=document.getElementById('resa-menu'),repas=document.getElementById('resa-repas'),err=document.getElementById('resa-erreur');
 function maj(){var t=0,n=0;nb.forEach(function(i){var v=Math.max(0,parseInt(i.value,10)||0);t+=v*(+i.dataset.prix);n+=v});tot.textContent=t+' €';champ.value=t+' €';menu.hidden=!((parseInt(repas.value,10)||0)>0);return n}
 nb.forEach(function(i){i.addEventListener('input',function(){maj();err.hidden=true})});maj();
-f.addEventListener('submit',function(e){if(maj()<1){e.preventDefault();err.hidden=false;nb[0].focus()}});
+var ch=f.querySelectorAll('.resa-choix'),merr=document.getElementById('resa-menu-erreur');ch.forEach(function(i){i.addEventListener('input',function(){merr.hidden=true})});
+f.addEventListener('submit',function(e){if(maj()<1){e.preventDefault();err.hidden=false;nb[0].focus();return}var r=parseInt(repas.value,10)||0,c=0;ch.forEach(function(i){c+=Math.max(0,parseInt(i.value,10)||0)});if(r>0&&c!==r){e.preventDefault();merr.hidden=false;ch[0].focus()}if(r===0){ch.forEach(function(i){i.value=0})}});
 })();
 </script>
 </body>
