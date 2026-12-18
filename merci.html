@@ -173,13 +173,16 @@ footer .logo{display:block;margin-bottom:8px}
   <div class="cadre">
     <img class="logo-hero" src="logo.jpg" alt="Logo Miss Enghien" width="300" height="300">
     <h1 class="cacher">Merci</h1>
-    <p class="devise">Merci pour ton inscription !</p>
-    <p class="intro">Ta candidature a bien été envoyée.<br>Le comité Miss Enghien te recontactera très bientôt.</p>
+    <p class="devise" id="merci-titre">Merci pour ton inscription !</p>
+    <p class="intro" id="merci-texte">Ta candidature a bien été envoyée.<br>Le comité Miss Enghien te recontactera très bientôt.</p>
     <div class="boutons">
       <a href="index.html" class="btn plein">Retour au site</a>
       <a href="junior.html" class="btn vide">Miss Enghien Junior</a>
     </div>
   </div>
 </section>
+<script>
+if(/type=reservation/.test(location.search)){document.getElementById('merci-titre').textContent='Merci pour votre réservation !';document.getElementById('merci-texte').innerHTML='Votre demande de réservation a bien été envoyée.<br>Vous recevrez un e-mail de confirmation avec les informations relatives au paiement.';}
+</script>
 </body>
 </html>

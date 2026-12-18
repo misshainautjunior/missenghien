@@ -176,6 +176,14 @@ footer .logo{display:block;margin-bottom:8px}
 .form input[type=file]{padding:10px;background:var(--noir2)}
 .form .case{flex-direction:row;align-items:flex-start;gap:12px;text-transform:none;letter-spacing:0;font-size:.92rem;font-weight:400;line-height:1.5}
 .form .case input{min-height:0;width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--encre)}
+.resa-ligne{display:grid;grid-template-columns:1fr 170px;gap:18px;align-items:end;border-bottom:1px dashed var(--ligne);padding-bottom:16px}
+.resa-ligne strong{color:var(--texte);font-weight:600}
+.resa-ligne p{margin:4px 0 0;font-size:.9rem;color:var(--texte2)}
+.resa-total{text-align:right;font-size:1.1rem;margin:0}
+.resa-total strong{font-family:var(--serif);font-size:1.6rem;color:var(--rose);font-weight:500}
+.resa-texte{margin:0;color:var(--texte2);font-size:.95rem}
+ol.resa-texte{padding-left:20px}
+@media(max-width:560px){.resa-ligne{grid-template-columns:1fr}}
 .form .aide{grid-column:1/-1;margin:-8px 0 0;font-size:.85rem;color:var(--texte2)}
 .form .envoi{grid-column:1/-1;text-align:center;margin-top:10px}
 .form button{cursor:pointer;font-family:var(--sans)}
@@ -333,6 +341,7 @@ header .wrap{max-width:1320px}
       <li><a href="#engagement">Solidarité</a></li>
       <li><a href="#sponsors">Sponsors</a></li>
       <li><a href="#presse">Presse</a></li>
+      <li><a href="#reservation">Réservation</a></li>
       <li><a href="#inscriptions">Inscription</a></li>
       <li><a href="junior.html" class="lien-page">Miss Enghien Junior</a></li>
     </ul>
@@ -766,6 +775,78 @@ header .wrap{max-width:1320px}
   </div>
 </section>
 
+<!-- RÉSERVATION -->
+<section class="bloc" id="reservation">
+  <div class="wrap">
+    <div class="entete">
+      <span class="etiquette">Réservation</span>
+      <h2>Réservez vos places pour l'élection.</h2>
+      <p>Élection Miss Enghien 2027.<br>Samedi 6 mars 2027, salle des Acacias, Enghien.</p>
+    </div>
+    <div class="carte" style="max-width:860px;margin:0 auto">
+      <p class="aide" style="margin:0 0 6px;color:var(--texte2)">Les champs marqués <span class="oblig">*</span> sont obligatoires.</p>
+      <form class="form" id="form-reservation" action="https://formsubmit.co/missenghien@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Nouvelle réservation - Élection Miss Enghien 2027">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://www.missenghien.be/merci?type=reservation">
+        <input type="hidden" name="Total estimé" id="resa-total-champ" value="">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        <h4>Informations du réservant</h4>
+        <label class="plein-l"><span>Nom et prénom <span class="oblig">*</span></span><input type="text" name="Nom et prénom" required autocomplete="name"></label>
+        <label><span>Adresse e-mail <span class="oblig">*</span></span><input type="email" name="email" required autocomplete="email"></label>
+        <label><span>Numéro de téléphone <span class="oblig">*</span></span><input type="tel" name="Téléphone" required autocomplete="tel"></label>
+        <h4>Candidate soutenue</h4>
+        <label class="plein-l"><span>Nom de la candidate</span>
+          <select name="Candidate soutenue">
+            <option value="Aucune en particulier">Aucune en particulier</option>
+            <option>Amalia</option>
+            <option>Amélia</option>
+            <option>Eliza</option>
+            <option>Eloïse</option>
+            <option>Gabrielle</option>
+            <option>Kelly</option>
+            <option>Lara</option>
+            <option>Laura</option>
+            <option>Louana</option>
+            <option>Monia</option>
+            <option>Noémie</option>
+            <option>Océane</option>
+            <option>Sasha</option>
+            <option>Théa</option>
+          </select>
+        </label>
+        <h4>Détails de la réservation</h4>
+        <div class="plein-l resa-ligne">
+          <div><strong>Place VIP avec repas : 80 € par personne</strong><p>Menu 3 services et entrée au spectacle.<br>Boissons non comprises.</p></div>
+          <label><span>Nombre de places</span><input type="number" name="Places VIP avec repas" min="0" max="50" value="0" data-prix="80" class="resa-nb" id="resa-repas"></label>
+        </div>
+        <label class="plein-l" id="resa-menu" hidden><span>Choix du menu pour chaque personne : entrée, plat, dessert</span><textarea name="Choix du menu" placeholder="Personne 1 : entrée…, plat…, dessert…"></textarea></label>
+        <div class="plein-l resa-ligne">
+          <div><strong>Place VIP sans repas : 50 € par personne</strong></div>
+          <label><span>Nombre de places</span><input type="number" name="Places VIP sans repas" min="0" max="50" value="0" data-prix="50" class="resa-nb"></label>
+        </div>
+        <div class="plein-l resa-ligne">
+          <div><strong>Place standard : 35 € par personne</strong><p>Accès au spectacle uniquement.</p></div>
+          <label><span>Nombre de places</span><input type="number" name="Places standard" min="0" max="50" value="0" data-prix="35" class="resa-nb"></label>
+        </div>
+        <p class="plein-l resa-total">Total : <strong id="resa-total">0 €</strong></p>
+        <p class="aide" id="resa-erreur" hidden style="color:#b3261e">Indiquez au moins une place.</p>
+        <h4>Attention</h4>
+        <p class="plein-l resa-texte">Si vous souhaitez être placés à la même table (9 personnes maximum par table), merci d'effectuer votre réservation en même temps.<br>Date limite de réservation pour les places VIP : 13 février 2027.</p>
+        <h4>Procédure de réservation</h4>
+        <ol class="plein-l resa-texte">
+          <li>Complétez intégralement ce formulaire en indiquant le nombre de places souhaitées.</li>
+          <li>Envoyez-le avec le bouton ci-dessous.</li>
+          <li>Vous recevrez un e-mail de confirmation avec les informations relatives au paiement.<br>Les places sont réservées après réception du paiement.</li>
+        </ol>
+        <label class="plein-l case"><input type="checkbox" name="Accord données" value="Oui" required><span>J'accepte que mes coordonnées soient utilisées par le comité Miss Enghien uniquement pour traiter ma réservation. <span class="oblig">*</span></span></label>
+        <div class="envoi"><button type="submit" class="btn plein">Envoyer ma réservation</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- INSCRIPTIONS -->
 <section class="bloc" id="inscriptions">
   <div class="wrap">
@@ -882,6 +963,14 @@ header .wrap{max-width:1320px}
   });
   document.querySelectorAll('a[href^="#galerie-"]').forEach(l=>l.addEventListener('click',e=>{const c=document.querySelector(l.getAttribute('href'));if(c){e.preventDefault();c.scrollIntoView({behavior:'smooth',block:'start'})}}));
 }
+</script>
+<script>
+(function(){var f=document.getElementById('form-reservation');if(!f)return;
+var nb=f.querySelectorAll('.resa-nb'),tot=document.getElementById('resa-total'),champ=document.getElementById('resa-total-champ'),menu=document.getElementById('resa-menu'),repas=document.getElementById('resa-repas'),err=document.getElementById('resa-erreur');
+function maj(){var t=0,n=0;nb.forEach(function(i){var v=Math.max(0,parseInt(i.value,10)||0);t+=v*(+i.dataset.prix);n+=v});tot.textContent=t+' €';champ.value=t+' €';menu.hidden=!((parseInt(repas.value,10)||0)>0);return n}
+nb.forEach(function(i){i.addEventListener('input',function(){maj();err.hidden=true})});maj();
+f.addEventListener('submit',function(e){if(maj()<1){e.preventDefault();err.hidden=false;nb[0].focus()}});
+})();
 </script>
 </body>
 </html>
