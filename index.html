@@ -123,6 +123,11 @@ section.bloc:nth-of-type(even){background:var(--noir2)}
 .cadeau p{color:var(--texte2);margin:0}
 .cadeaux-laureate{display:flex;flex-wrap:wrap;justify-content:center;max-width:1100px!important}
 .cadeaux-laureate .cadeau{width:200px;padding:28px 16px}
+.invites-honneur{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin-top:8px}
+.invite{margin:0;width:min(420px,100%);text-align:center}
+.invite img{width:100%;height:auto;display:block;border:1px solid var(--ligne)}
+.invite figcaption{margin-top:14px;display:flex;flex-direction:column;gap:4px}
+.invite strong{font-family:var(--serif,inherit);font-size:1.4rem;font-weight:400}
 .cadeaux-avenir{text-align:center;border:1px dashed var(--ligne);padding:34px 20px;max-width:620px;margin:0 auto}
 .mystere{aspect-ratio:3/4;border:1px solid var(--ligne);background:linear-gradient(160deg,#fff,var(--noir));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:5rem;color:var(--rose);opacity:.85}
 .personne{text-align:center}
@@ -674,9 +679,9 @@ header .wrap{max-width:1320px}
       </div>
     </div>
     <div role="tabpanel" id="pan-invites" aria-labelledby="tab-invites" hidden>
-      <p class="intro-sorties" style="text-align:center">Les invités d'honneur de l'élection 2027 seront dévoilés prochainement.</p>
-      <div class="candidates jury-membres" id="invites-honneur">
-        <div class="candidate"><div class="mystere">?</div><strong>À découvrir</strong></div>
+      <p class="intro-sorties" style="text-align:center">Ils seront présents le samedi 6 mars 2027, salle des Acacias à Enghien.<br>D'autres invités d'honneur seront dévoilés prochainement.</p>
+      <div class="invites-honneur" id="invites-honneur">
+        <figure class="invite"><img src="invite-ethan.jpg" alt="Ethan Hazard, footballeur et ancien candidat de Secret Story, invité d'honneur de l'élection Miss Enghien 2027" width="900" height="1125" loading="lazy"><figcaption><strong>Ethan Hazard</strong><span class="role-jury">Footballeur et ancien candidat de Secret Story</span></figcaption></figure>
       </div>
     </div>
   </div>
