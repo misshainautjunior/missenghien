@@ -121,6 +121,9 @@ section.bloc:nth-of-type(even){background:var(--noir2)}
 .cadeau{text-align:center;padding:30px 22px}
 .cadeau h3{margin-bottom:6px;font-size:1.5rem}
 .cadeau p{color:var(--texte2);margin:0}
+.cadeaux-laureate{display:flex;flex-wrap:wrap;justify-content:center}
+.cadeaux-laureate .cadeau{width:240px}
+.cadeaux-avenir{text-align:center;border:1px dashed var(--ligne);padding:34px 20px;max-width:620px;margin:0 auto}
 .mystere{aspect-ratio:3/4;border:1px solid var(--ligne);background:linear-gradient(160deg,#fff,var(--noir));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:5rem;color:var(--rose);opacity:.85}
 .personne{text-align:center}
 .personne .photo{width:100%;object-fit:cover;aspect-ratio:1;border-radius:50%;border:1px solid var(--rose);background:var(--noir3);display:flex;align-items:center;justify-content:center;color:var(--rose);font-family:var(--serif);font-size:2.4rem;max-width:180px;margin:0 auto 18px}
@@ -713,6 +716,15 @@ header .wrap{max-width:1320px}
     </div>
     </div>
     <div role="tabpanel" id="pan-cadeaux" aria-labelledby="tab-cadeaux" hidden>
+      <div class="filtres cadeaux-filtres">
+        <button type="button" data-cat="toutes" aria-pressed="true">Toutes les candidates</button>
+        <button type="button" data-cat="miss" aria-pressed="false">La Miss</button>
+        <button type="button" data-cat="dauphine1" aria-pressed="false">1re dauphine</button>
+        <button type="button" data-cat="dauphine2" aria-pressed="false">2e dauphine</button>
+        <button type="button" data-cat="public" aria-pressed="false">Prix du public</button>
+        <button type="button" data-cat="charity" aria-pressed="false">Miss Charity</button>
+      </div>
+      <div class="cat-cadeaux" data-cat="toutes">
       <p class="intro-sorties" style="text-align:center">Grâce à nos sponsors, chaque candidate reçoit :</p>
       <div class="cadeaux" id="cadeaux">
         <div class="carte cadeau"><div class="cadeau-logo"><img src="cadeau-victoria.png" alt="Victoria, Makes you shine" width="300" height="300" loading="lazy"></div><h3>Un bijou Victoria</h3></div>
@@ -721,7 +733,26 @@ header .wrap{max-width:1320px}
         <div class="carte cadeau"><a class="cadeau-logo" href="https://salonkee.be/salon/la-bulle-doree" target="_blank" rel="noopener"><img src="sponsor-labulledoree.jpg" alt="La Bulle Dorée" loading="lazy"></a><h3>Un soin reiki</h3><p>Offert par La Bulle Dorée.</p></div>
         <div class="carte cadeau"><div class="cadeau-logo"><img src="cadeau-clarianno.png" alt="Boutique Clarianno" width="300" height="300" loading="lazy"></div><h3>Une tenue complète</h3><p>Offerte par la boutique Clarianno.</p></div>
       </div>
-      <p class="intro-sorties" style="text-align:center;margin-top:28px">Les cadeaux des lauréates seront dévoilés prochainement.</p>
+      </div>
+      <div class="cat-cadeaux" data-cat="miss" hidden>
+        <p class="intro-sorties" style="text-align:center">En plus des cadeaux offerts à chaque candidate, la Miss reçoit :</p>
+        <div class="cadeaux cadeaux-laureate">
+          <div class="carte cadeau"><a class="cadeau-logo" href="https://www.instagram.com/sarahv.facialiste/" target="_blank" rel="noopener"><img src="cadeau-sarahv.png" alt="Sarah Vandendriessche, facialiste" width="300" height="300" loading="lazy"></a><h3>Un soin signature</h3><p>Offert par <a href="https://www.instagram.com/sarahv.facialiste/" target="_blank" rel="noopener">Sarah facialiste</a>.<br>Valeur : 130 €.</p></div>
+        </div>
+        <p class="intro-sorties" style="text-align:center;margin-top:28px">D'autres cadeaux seront dévoilés prochainement.</p>
+      </div>
+      <div class="cat-cadeaux" data-cat="dauphine1" hidden>
+        <p class="intro-sorties cadeaux-avenir">Les cadeaux de la 1re dauphine seront dévoilés prochainement.</p>
+      </div>
+      <div class="cat-cadeaux" data-cat="dauphine2" hidden>
+        <p class="intro-sorties cadeaux-avenir">Les cadeaux de la 2e dauphine seront dévoilés prochainement.</p>
+      </div>
+      <div class="cat-cadeaux" data-cat="public" hidden>
+        <p class="intro-sorties cadeaux-avenir">Les cadeaux du prix du public seront dévoilés prochainement.</p>
+      </div>
+      <div class="cat-cadeaux" data-cat="charity" hidden>
+        <p class="intro-sorties cadeaux-avenir">Les cadeaux de Miss Charity seront dévoilés prochainement.</p>
+      </div>
     </div>
     <div class="centre">
       <h3 style="margin-bottom:20px">Envie de faire partie de l'aventure ?</h3>
@@ -990,6 +1021,10 @@ header .wrap{max-width:1320px}
   document.querySelectorAll('.galerie').forEach(g=>{
     const bs=[...g.querySelectorAll('.filtres button')],as=[...g.querySelectorAll('.album')];
     bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));as.forEach(a=>a.hidden=a.dataset.album!==b.dataset.album)}));
+  });
+  document.querySelectorAll('.cadeaux-filtres').forEach(f=>{
+    const bs=[...f.querySelectorAll('button')],cs=[...f.parentNode.querySelectorAll('.cat-cadeaux')];
+    bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));cs.forEach(c=>c.hidden=c.dataset.cat!==b.dataset.cat)}));
   });
   document.querySelectorAll('a[href^="#galerie-"]').forEach(l=>l.addEventListener('click',e=>{const c=document.querySelector(l.getAttribute('href'));if(c){e.preventDefault();c.scrollIntoView({behavior:'smooth',block:'start'})}}));
 }
