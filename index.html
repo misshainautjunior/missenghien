@@ -111,9 +111,10 @@ section.bloc:nth-of-type(even){background:var(--noir2)}
 .etape p{color:var(--texte2);margin:0}
 
 /* Personnes */
-.cadeaux{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:900px!important;margin:0 auto}
-@media(max-width:820px){.cadeaux{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.cadeaux{grid-template-columns:1fr}}
+.cadeaux{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:900px!important;margin:0 auto}
+.cadeaux>.cadeau{width:calc((100% - 32px)/3)}
+@media(max-width:820px){.cadeaux>.cadeau{width:calc((100% - 16px)/2)}}
+@media(max-width:460px){.cadeaux>.cadeau{width:100%}}
 .cadeau-logo{display:flex;align-items:center;justify-content:center;height:96px;margin:0 auto 16px}
 .cadeau-logo img{max-height:96px;max-width:100%;width:auto;object-fit:contain}
 .cadeau p a{color:var(--rose);text-decoration:underline}
@@ -732,7 +733,7 @@ header .wrap{max-width:1320px}
         <div class="carte cadeau"><a class="cadeau-logo" href="https://salonkee.be/salon/la-bulle-doree" target="_blank" rel="noopener"><img src="sponsor-labulledoree.jpg" alt="La Bulle Dorée" loading="lazy"></a><h3>Un soin reiki</h3><p>Offert par La Bulle Dorée.</p></div>
         <div class="carte cadeau"><div class="cadeau-logo"><img src="cadeau-clarianno.png" alt="Boutique Clarianno" width="300" height="300" loading="lazy"></div><h3>Une tenue complète</h3><p>Offerte par la boutique Clarianno.</p></div>
         <div class="carte cadeau"><a class="cadeau-logo" href="https://www.instagram.com/velour_be/" target="_blank" rel="noopener"><img src="cadeau-velour.jpg" alt="Velour Couture" width="500" height="436" loading="lazy"></a><h3>Le prêt d'une robe de soirée</h3><p>Par <a href="https://www.instagram.com/velour_be/" target="_blank" rel="noopener">Velour Couture</a>.<br>Pour le shooting du 3 janvier et pour l'élection.</p></div>
-        <div class="carte cadeau"><h3>Un atelier créatif</h3><p>Accompagné d'un cercle de femmes.<br>Offert par Fam Market.</p></div>
+        <div class="carte cadeau"><a class="cadeau-logo" href="https://www.instagram.com/fam.themarket/" target="_blank" rel="noopener"><img src="cadeau-fammarket.png" alt="Fàm Market" width="300" height="300" loading="lazy"></a><h3>Un atelier créatif</h3><p>Accompagné d'un cercle de femmes.<br>Offert par <a href="https://www.instagram.com/fam.themarket/" target="_blank" rel="noopener">Fàm Market</a>.</p></div>
       </div>
       </div>
       <div class="cat-cadeaux" data-cat="miss" hidden>
